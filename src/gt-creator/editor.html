@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Line segments editor</title>
+    <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+    <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/paper.js/0.9.18/paper-full.js"></script>
+    <script type="text/javascript" src="sylvester/sylvester.js"></script>
+    
+    <style>
+        input[type=radio] {
+           display:none;
+        }
+         
+        input[type=radio] + label {
+            display:inline-block;
+            margin:-2px;
+            padding: 4px 12px;
+            margin-bottom: 0;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.75);
+            vertical-align: middle;
+            cursor: pointer;
+            background-color: #f5f5f5;
+            background-image: -moz-linear-gradient(top,#fff,#e6e6e6);
+            background-image: -webkit-gradient(linear,0 0,0 100%,from(#fff),to(#e6e6e6));
+            background-image: -webkit-linear-gradient(top,#fff,#e6e6e6);
+            background-image: -o-linear-gradient(top,#fff,#e6e6e6);
+            background-image: linear-gradient(to bottom,#fff,#e6e6e6);
+            background-repeat: repeat-x;
+            border: 1px solid #ccc;
+            border-color: #e6e6e6 #e6e6e6 #bfbfbf;
+            border-color: rgba(0,0,0,0.1) rgba(0,0,0,0.1) rgba(0,0,0,0.25);
+            border-bottom-color: #b3b3b3;
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffffff',endColorstr='#ffe6e6e6',GradientType=0);
+            filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
+            -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+            -moz-box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.05);
+        }
+         
+        input[type=radio]:checked + label {
+            background-image: none;
+            outline: 0;
+            -webkit-box-shadow: inset 0 2px 4px rgba(0,0,0,0.15),0 1px 2px rgba(0,0,0,0.05);
+            -moz-box-shadow: inset 0 2px 4px rgba(0,0,0,0.15),0 1px 2px rgba(0,0,0,0.05);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15),0 1px 2px rgba(0,0,0,0.05);
+            background-color:#e0e0e0;
+        }
+    </style>
+
+    <!--[if IE 8]>
+     <script type="text/javascript">
+      $(document).ready(function(){
+       $(".sizes label").click(function() {
+        $(".sizes label").removeClass("checked");
+        $(this).addClass("checked");
+       });
+      });
+     </script>
+     <![endif]-->
+
+    <!-- Better zoom: http://matthiasberth.com/articles/stable-zoom-and-pan-in-paperjs/ 
+         Follow Google conventions: http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml#Naming
+    -->
+
+    <!--
+    Raster : type pixel
+    -->
+
+    <!-- Bug: when removing a segment in line/sector display : the line is not removed -->
+
+    <script type="text/paperscript" canvas="editor_canvas">
+
+        function Segment(endpoint1, endpoint2) {
+            endpoint1.push(1);
+            endpoint2.push(1);
+            var _pth1 = $V(endpoint1);
+            var _pth2 = $V(endpoint2);
+            var _line = _pth1.cross(_pth2);
+
+            this.getPth1 = function() {
+                return _pth1;
+            };
+
+            this.getPth2 = function() {
+                return _pth2;
+            };
+
+            this.getLine = function() {
+                return _line;
+            };
+
+            this.intersectLine = function(line) {
+                return line.dot(_pth1) * line.dot(_pth2) < 0;
+            };
+
+            this.setPt1 = function(pt1) {
+                _pth1.elements[0] = pt1[0];
+                _pth1.elements[1] = pt1[1];
+                _line = _pth1.cross(_pth2);
+            };
+
+            this.setPt2 = function(pt2) {
+                _pth2.elements[0] = pt2[0];
+                _pth2.elements[1] = pt2[1];
+                _line = _pth1.cross(_pth2);
+            };
+        }
+
+        // Hit test options (when you click on an item)
+        var hitOptions = {
+            segments: true,
+            stroke: true,
+            fill: false,
+            tolerance: 5
+        };
+
+        var segment, path, paperJSPoint;
+
+        var refreshEditor;
+
+        function zoomSetup(zoom_paper, zoomTool, zoomNumber) {
+            var zoom_raster = new zoom_paper.Raster('image');
+            zoom_raster.position = view.center;
+            zoom_raster.position = zoom_raster.position.round();
+            zoom_paper.view.zoom = 4;
+            zoom_paper.project.view.center = new Point(100+zoom_raster.bounds.x, 100+zoom_raster.bounds.y);
+            var zoomLine = new zoom_paper.Path.Line(new zoom_paper.Point(0,0), new zoom_paper.Point(0,0));
+            zoomLine.strokeColor = "#000000";
+            zoomLine.visible = false;
+            zoom_paper.zoom_raster = zoom_raster;
+            zoom_paper.zoomLine = zoomLine;
+            
+            var editor_paper;
+            var zoomPoint, zoomSegment;
+            
+            zoomTool.onMouseDown = function (event) {
+                zoomPoint = zoomSegment = null;
+                var hitResult = zoom_paper.project.hitTest(event.point, hitOptions);
+                if (hitResult && hitResult.type != "pixel") {
+                    //path = hitResult.item;
+                    if (hitResult.type == 'stroke') {
+                        // We have selected a segment (PaperJS path)
+                        hitResult.item.selected = true;
+                        zoomSegment = hitResult.item;
+                    } else if (hitResult.type == 'segment') {
+                        // We have selected a point
+                        zoomPoint = hitResult.segment; // A PaperJS segment is a point handle on a path
+                        zoomSegment = zoomPoint.path;
+                    }
+                    hitResult.item.selected = true;
+                    if (segment != null) {
+                        console.debug("update paperJSPoint");
+                        paperJSPoint = segment.getPaperJSLine().segments[zoomNumber].point;
+                    } 
+                }
+            };
+
+            zoomTool.onMouseDrag = function(event) {
+                zoomPoint.point = event.point;
+                if (paperJSPoint != null) {
+                    console.debug("paperJSPoint change")
+                    paperJSPoint = event.point + new Point(imagePaperJS.xMin-zoom_paper.zoom_raster.bounds.x, imagePaperJS.yMin-zoom_paper.zoom_raster.bounds.y);
+                    if (zoomNumber==0) {
+                        segment.setPt1(event.point + new Point(imagePaperJS.xMin-zoom_paper.zoom_raster.bounds.x, imagePaperJS.yMin-zoom_paper.zoom_raster.bounds.y));
+                    } else {
+                        segment.setPt2(event.point + new Point(imagePaperJS.xMin-zoom_paper.zoom_raster.bounds.x, imagePaperJS.yMin-zoom_paper.zoom_raster.bounds.y));
+                    }
+                    if (segment != null) {
+                        segment.update();
+                        // For some reasons, we cannot do a editor_paper.view.draw();
+                        refreshEditor();
+                    }
+                }
+                
+            };
+        }
+
+        function updateZoom(zoom_paper, newPos, color) {
+            zoom_paper.project.view.center = new Point(newPos.x + zoom_paper.zoom_raster.bounds.x, newPos.y + zoom_paper.zoom_raster.bounds.y);
+            zoom_paper.zoomLine.visible = true;
+            zoom_paper.zoomLine.segments[0].point = new Point(path.segments[0].point.x-imagePaperJS.xMin+zoom_paper.zoom_raster.bounds.x, path.segments[0].point.y-imagePaperJS.yMin+zoom_paper.zoom_raster.bounds.y);
+            zoom_paper.zoomLine.segments[1].point = new Point(path.segments[1].point.x-imagePaperJS.xMin+zoom_paper.zoom_raster.bounds.x, path.segments[1].point.y-imagePaperJS.yMin+zoom_paper.zoom_raster.bounds.y);
+            zoom_paper.zoomLine.strokeColor = color;
+            zoom_paper.view.draw();
+        }
+        
+        var zoom1_paper = new PaperScope();
+        zoom1_paper.setup($("#zoom1_canvas")[0]);
+        var zoom1_tool = new Tool();
+        zoomSetup(zoom1_paper, zoom1_tool, 0);
+
+        var zoom2_paper = new PaperScope();
+        zoom2_paper.setup($("#zoom2_canvas")[0]);
+        var zoom2_tool = new Tool();
+        zoomSetup(zoom2_paper, zoom2_tool, 1);
+   
+        
+
+        editor_paper = new PaperScope();
+        editor_paper.setup($("#editor_canvas")[0]);
+        var editor_tool = new Tool();
+
+        function refresh() {
+            editor_paper.view.draw();
+        }
+
+        refreshEditor = refresh;
+
+        
+        function computeViewSegmentsBounds(view) {
+            return [new Segment([view.bounds.x, view.bounds.y], [view.bounds.x+view.bounds.width, view.bounds.y]), // top
+                          new Segment([view.bounds.x, view.bounds.y+view.bounds.height], [view.bounds.x+view.bounds.width, view.bounds.y+view.bounds.height]), // bottom
+                          new Segment([view.bounds.x, view.bounds.y], [view.bounds.x, view.bounds.y+view.bounds.height]), // left
+                          new Segment([view.bounds.x+view.bounds.width, view.bounds.y], [view.bounds.x+view.bounds.width, view.bounds.y+view.bounds.height])]; // right
+        }
+        var bounds = computeViewSegmentsBounds(editor_paper.view);
+
+
+        // Not working
+        $("#editor_canvas").resize(function(){
+            console.debug("resize");
+            bounds = computeViewSegmentsBounds(editor_paper.view);
+        });
+
+        function ImagePaperJS(raster, view) {
+            var _raster = raster;
+            _raster.position = view.center;
+            _raster.position = _raster.position.round(); // We prefer the image to be on a rounded pixel
+            this.xMin = raster.bounds.x;
+            this.yMin = raster.bounds.y;
+            this.xMax = raster.bounds.x + raster.bounds.width;
+            this.yMax = raster.bounds.y + raster.bounds.height;
+        };
+
+        
+
+        // Load the image
+        var raster = new editor_paper.Raster('image');
+        var imagePaperJS = new ImagePaperJS(raster, editor_paper.view);
+
+
+        // poly gt
+        function drawPolygon(poly) {
+            for (var i=0; i<poly.length; i++) {
+                poly[i][0] += imagePaperJS.xMin;
+                poly[i][1] += imagePaperJS.yMin;
+            }
+            var path = new Path({
+              segments: poly,
+              strokeWidth: 1,
+              strokeColor: 'black',
+              fillColor: '#e9e9ff',
+              opacity: 0.9,
+              closed: true
+            });
+        };
+
+        /* Tests for a future feature */
+        // poly =    [[543.12,   213.85],
+        //            [543.50,   214.00],
+        //            [560.06,   219.39],
+        //            [567.69,   215.30],
+        //            [576.74,   206.66],
+        //            [553.85,   201.26]];
+        // drawPolygon(poly);
+
+        function SegmentPaperJS(paperScope, pt1, pt2, type) {
+            // Is a pseudo subclass of Segment
+            var _vp_colors = ["#00FF00", "#FF0000", "#0000FF"];
+            var _vp_sel_colors = ["#99FFBB", "#FF99BB", "#9999FF"];
+            var _vpType = type;
+            var _displayLine = false;
+            var _displaySector = false;
+            var _paperScope = paperScope; // rename me
+            var _paperJSSegment = new paperScope.Path.Line(snapPoint(pt1), snapPoint(pt2));
+            var _segment = null;
+            var _paperJSLine = null;
+            var _paperJSSector = null;
+            var _opacityMin = 0.2;
+            var _opacityMax = 0.5;
+            _paperJSSegment.fullySelected = true;
+            setLineType(_paperJSSegment, _vpType);
+
+
+            function setLineType(path, vpType) {
+                if (path != null) {
+                    path.strokeColor = _vp_colors[vpType];
+                    path.selectedColor = _vp_sel_colors[vpType];
+                    path.fillColor = _vp_sel_colors[vpType];
+                }
+                _vpType = vpType;
+            };
+
+            function snapPoint(pt) {
+                pt = pt.round();
+                pt.x = Math.max(pt.x, imagePaperJS.xMin);
+                pt.y = Math.max(pt.y, imagePaperJS.yMin);
+                pt.x = Math.min(pt.x, imagePaperJS.xMax);
+                pt.y = Math.min(pt.y, imagePaperJS.yMax);
+                return pt;
+            };
+
+            function computeLineEndpoint(segment) {
+                var line = segment.getLine();
+                var endpts = [];
+                for (var i=0; i<4; i++) {
+                    // view boundary
+                    if (bounds[i].intersectLine(line)) {
+                        endpts.push(line.cross(bounds[i].getLine()));
+                        if (endpts.length >= 2) {
+                            break;
+                        }
+                    }
+                }
+                if (endpts.length == 2) {
+                    endpts[0] = endpts[0].multiply(1/endpts[0].elements[2]);
+                    endpts[1] = endpts[1].multiply(1/endpts[1].elements[2]);
+                    if (endpts[0].distanceFrom(segment.getPth1()) > endpts[0].distanceFrom(segment.getPth2())) {
+                        var tmp = endpts[0];
+                        endpts[0] = endpts[1];
+                        endpts[1] = tmp;
+                    }
+                } else {
+                    console.error("Failed to compute the line of");
+                    console.error(line);
+                    endpts = null;
+                }
+                return endpts;
+            }
+
+            function updatePaperLine() {
+                var endpts = computeLineEndpoint(_segment);
+                if (endpts == null)
+                    return;
+                _paperJSLine.segments[0].point.x = endpts[0].elements[0];
+                _paperJSLine.segments[0].point.y = endpts[0].elements[1];
+                _paperJSLine.segments[1].point.x = endpts[1].elements[0];
+                _paperJSLine.segments[1].point.y = endpts[1].elements[1];        
+            };
+
+            function updateSector() {
+                var noise = 4;
+                var normal = $V(_segment.getLine().elements.slice(0,2));
+                normal = normal.toUnitVector();
+                var p1 = $V(_segment.getPth1().elements.slice(0,2));
+                var p2 = $V(_segment.getPth2().elements.slice(0,2));
+                var p11 = p1.subtract(normal.multiply(noise));
+                var p12 = p1.add(normal.multiply(noise));
+                var p21 = p2.subtract(normal.multiply(noise));
+                var p22 = p2.add(normal.multiply(noise));
+                var sl1h = computeLineEndpoint(new Segment(p11.elements, p22.elements));
+                var sl2h = computeLineEndpoint(new Segment(p12.elements, p21.elements));
+                if (sl1h == null || sl2h == null)
+                    return;
+                _paperJSSector.segments[0].point.x = sl1h[0].elements[0];
+                _paperJSSector.segments[0].point.y = sl1h[0].elements[1];
+                _paperJSSector.segments[1].point.x = sl1h[1].elements[0];
+                _paperJSSector.segments[1].point.y = sl1h[1].elements[1];
+                _paperJSSector.segments[2].point.x = sl2h[1].elements[0];
+                _paperJSSector.segments[2].point.y = sl2h[1].elements[1];
+                _paperJSSector.segments[3].point.x = sl2h[0].elements[0];
+                _paperJSSector.segments[3].point.y = sl2h[0].elements[1];
+            };
+
+            this.getLineType = function() {
+                return _vpType;
+            };
+
+            this.remove = function() {
+                _paperJSSegment.remove();
+                if (_paperJSLine != null) {
+                    _paperJSLine.remove();
+                }
+                if (_paperJSSector != null) {
+                    _paperJSSector.remove();
+                }
+            };
+
+            this.setLineType = function(vpType) {
+                setLineType(_paperJSSegment, vpType);
+                setLineType(_paperJSLine, vpType);
+                setLineType(_paperJSSector, vpType);
+            };
+
+            this.getNorm1 = function() {
+                var vec = _paperJSSegment.segments[1].point - _paperJSSegment.segments[0].point;
+                return Math.abs(vec.x) + Math.abs(vec.y);
+            };
+
+            this.getPaperJSLine = function() {
+                return _paperJSSegment;
+            };
+
+            this.setPt1 = function(pt) {
+                _paperJSSegment.segments[0].point = snapPoint(pt);
+                // update segment
+            };
+
+            this.setPt2 = function(pt) {
+                _paperJSSegment.segments[1].point = snapPoint(pt);
+                // update segment
+            };
+
+            this.setSelect = function(select) {
+                _paperJSSegment.selected = select;
+                if (select) {
+                    if (_paperJSSector != null) {
+                        if (_paperJSSector.opacity < _opacityMax) {
+                            _paperJSSector.opacity = _opacityMax;
+                        } else {
+                            _paperJSSector.opacity = _opacityMin;
+                        }
+                    }
+                }
+            };
+
+            this.setSectorDisplay = function(displaySector) {
+                _displaySector = displaySector;
+                if (_displaySector) {
+                    if (_paperJSSector != null)
+                        _paperJSSector.remove();
+                    // FIXME duplivate : 
+                    _segment = new Segment([_paperJSSegment.segments[0].point.x, _paperJSSegment.segments[0].point.y], 
+                                          [_paperJSSegment.segments[1].point.x, _paperJSSegment.segments[1].point.y]);
+                    _paperJSSector = new Path({
+                        segments: [[0, 0], [0, 0], [0, 0], [0, 0]], // Temporary data
+                        strokeWidth: 0,
+                        strokeColor: _vp_colors[_vpType],
+                        selectedColor: _vp_colors[_vpType],
+                        fillColor: _vp_sel_colors[_vpType],
+                        // dashArray: [4, 10],
+                        opacity: _opacityMin,
+                        closed: true
+                    });
+                    updateSector();
+                } else {
+                    if (_paperJSSector != null) {
+                        _paperJSSector.remove();
+                        _paperJSSector = null;
+                    }
+                }
+            }
+
+            this.setLineDisplay = function(displayLine) {
+                _displayLine = displayLine;
+                if (displayLine) {
+                    if (_paperJSLine != null)
+                        _paperJSLine.remove();
+                    // Create the line
+                    _segment = new Segment([_paperJSSegment.segments[0].point.x, _paperJSSegment.segments[0].point.y], 
+                                          [_paperJSSegment.segments[1].point.x, _paperJSSegment.segments[1].point.y]);
+                    _paperJSLine = new _paperScope.Path.Line(snapPoint(pt1), snapPoint(pt2));
+                    setLineType(_paperJSLine, _vpType);
+                    _paperJSLine.dashArray =  [4, 10];
+                    _paperJSLine.fullySelected = false;
+                    updatePaperLine();
+                } else {
+                    if (_paperJSLine != null) {
+                        _paperJSLine.remove();
+                        _paperJSLine = null;
+                    }
+                }
+            };
+
+            this.update = function() {
+                _paperJSSegment.segments[0].point = snapPoint(_paperJSSegment.segments[0].point);
+                _paperJSSegment.segments[1].point = snapPoint(_paperJSSegment.segments[1].point);
+                if (_displayLine || _displaySector) {
+                    _segment.setPt1([_paperJSSegment.segments[0].point.x, _paperJSSegment.segments[0].point.y]);
+                    _segment.setPt2([_paperJSSegment.segments[1].point.x, _paperJSSegment.segments[1].point.y]);
+                }
+                if (_displayLine) {
+                    updatePaperLine();
+                }
+                if (_displaySector) {
+                    updateSector();
+                }
+            };
+        }
+
+
+        function Segments() {
+            var _segments = [];
+            var _group = new Group();
+            var _displayLine = false; // FIXME rename to displayLines
+            var _displaySectors = false;
+
+            this.add = function(segment) {
+                _segments.push(segment);
+                _group.addChild(segment.getPaperJSLine());
+                if (_displayLine) {
+                    segment.setLineDisplay(true);
+                }
+                if (_displaySectors) {
+                    segment.setSectorDisplay(true);
+                }
+            };
+
+            this.getGroup = function() {
+                return _group;
+            };
+
+            this.import = function(data) {
+                for (var iDir = 0; iDir < data.segments.length; iDir++) {
+                    for (var i = 0; i < data.segments[iDir].length; i++) {
+                        var point1 = new editor_paper.Point(data.segments[iDir][i][0] + imagePaperJS.xMin, data.segments[iDir][i][1] + imagePaperJS.yMin);
+                        var point2 = new editor_paper.Point(data.segments[iDir][i][2] + imagePaperJS.xMin, data.segments[iDir][i][3] + imagePaperJS.yMin);
+                        var segment = new SegmentPaperJS(editor_paper, point1, point2, iDir);
+                        segment.getPaperJSLine().selected = false;
+                        this.add(segment);
+                    }
+                }
+            };
+
+            this.export = function() {
+                var exported_segments = [[], [], []];
+                var nbSegments = _segments.length;
+                for (var i = 0; i < nbSegments; i++) {
+                    var exported_segment = [];
+                    for (var iPoint = 0; iPoint < 2; iPoint++) {
+                        var point = _segments[i].getPaperJSLine().segments[iPoint].point;
+                        exported_segment.push(point.x - imagePaperJS.xMin);
+                        exported_segment.push(point.y - imagePaperJS.yMin);
+                    }
+                    exported_segments[_segments[i].getLineType()].push(exported_segment);
+                }
+                return exported_segments;
+            };
+
+            this.getSegment = function(segmentPaperJS) {
+                var nbSegments = _segments.length;
+                for (var i=0; i < nbSegments; i++) {
+                    if (segmentPaperJS.index == _segments[i].getPaperJSLine().index) {
+                        return _segments[i];
+                    }
+                }
+                return null;
+            }
+
+            this.remove = function (segmentPaperJS) {
+                var nbSegments = _segments.length;
+                for (var i=0; i < nbSegments; i++) {
+                    if (segmentPaperJS.index == _segments[i].getPaperJSLine().index) {
+                        _segments[i].remove();
+                        _segments.splice(i,1);
+                        break;
+                    }
+                }
+                segmentPaperJS.remove();
+            }
+
+            // FIXME rename to setLinesDisplay
+            this.setLinesDisplay = function (displayLines) {
+                _displayLine = displayLines;
+                var nbSegments = _segments.length;
+                for (var i=0; i < nbSegments; i++) {
+                    _segments[i].setLineDisplay(displayLines);
+                }
+            };
+
+            this.setSectorsDisplay = function (displaySectors) {
+                _displaySectors = displaySectors;
+                var nbSegments = _segments.length;
+                for (var i=0; i < nbSegments; i++) {
+                    _segments[i].setSectorDisplay(displaySectors);
+                }
+            };
+
+            this.updateAll = function () {
+                var nbSegments = _segments.length;
+                for (var i=0; i < nbSegments; i++) {
+                    _segments[i].update();
+                }
+            }
+        }
+
+        var segments = new Segments();
+
+        
+        var vp_type = 0;
+        var prevMode = "add";
+        var mode = "select"; // select, add, add2 (maj+clic)
+
+        
+
+        //Load the segments
+        var parser = document.createElement('a');
+        parser.href = $('#image').prop('src');
+        var date = new Date(); // Force to upload the file again (avoid cache issues)
+        $.ajax({
+            url: parser.pathname.split('.')[0]+".txt?time="+date.getTime(),
+            async: false,
+            dataType: 'json',
+            success: function (data) {
+                segments.import(data);
+                editor_paper.view.draw();
+            }
+        });
+
+
+
+
+        editor_tool.onMouseDown = function (event) {
+            segment = path = paperJSPoint = null;
+            // var hitResult = editor_paper.project.hitTest(event.point, hitOptions);
+            /* We only hittest the objects of the segment group. 
+            Else, when we display the lines, they are drawn above the segments.
+            And instead of selecting a segment it would select a line.
+            */
+            var hitResult = segments.getGroup().hitTest(event.point, hitOptions);
+
+            // Alt + click we suppress the line segment
+            if (event.modifiers.option) {
+                if (hitResult && hitResult.type != 'pixel') {
+                    path = hitResult.item;
+                    segments.remove(path);
+                }
+                return;
+            }
+
+            // Maj + click we create a line segment
+            if (event.modifiers.shift) {
+                changeMode("add2");
+            }
+            // Normal click + ADD mode
+            if (mode.substring(0, 3) == "add") {
+                editor_paper.project.activeLayer.selected = false; // ?
+                // If we produced a path before, deselect it:
+                if (segment) {
+                    // segment.selected = false;
+                    segment.setSelect(false);
+                }
+                // Create the the segment
+                segment = new SegmentPaperJS(editor_paper, event.point, event.point, vp_type);
+                path = segment.getPaperJSLine();
+                return;
+            }
+
+            // Normal click + SELECT mode
+            editor_paper.project.activeLayer.selected = false;
+            if (hitResult && hitResult.type != "pixel") {
+                path = hitResult.item;
+                if (hitResult.type == 'stroke') {
+                    // We have selected a segment (PaperJS path)
+                    hitResult.item.bringToFront();
+                    hitResult.item.selected = true;
+                    segment = segments.getSegment(hitResult.item);
+
+                } else if (hitResult.type == 'segment') {
+                    // We have selected a point
+                    paperJSPoint = hitResult.segment; // A PaperJS segment is a point handle on a path
+                    segment = segments.getSegment(paperJSPoint.path);
+                }
+                if (segment == null) {
+                    // It is not the handle of a segment, maybe the handle of a line
+                    paperJSPoint = null;
+                    console.debug("Not a segment");
+                } else {
+                    // FIXME in setSelect()
+                    hitResult.item.bringToFront();
+                    hitResult.item.selected = true;
+                    segment.setSelect(true);
+
+                    // Update the zoom
+                    console.debug(segment.getPaperJSLine().segments[0].point);
+                    console.debug(raster.bounds.point);
+                    var newPos1 = segment.getPaperJSLine().segments[0].point - raster.bounds.point;
+                    var newPos2 = segment.getPaperJSLine().segments[1].point - raster.bounds.point;
+                    updateZoom(zoom1_paper, newPos1, path.strokeColor);
+                    updateZoom(zoom2_paper, newPos2, path.strokeColor);
+                    console.info("Zoom updated");
+                } 
+            }
+        }
+
+        editor_tool.onMouseMove = function(event) {
+            // if (mode == "select") {
+            //     var hitResult = project.hitTest(event.point, hitOptions);
+            //     project.activeLayer.selected = false;
+            //     if (hitResult && hitResult.item && hitResult.type != "pixel")
+            //         hitResult.item.selected = true;
+            // }
+        }
+
+        editor_tool.onMouseDrag = function(event) {
+            if (mode.substring(0, 3) == "add") {
+                segment.setPt2(event.point);
+                // path.segments[1].point = snapPoint(event.point);
+                // path.fullySelected = true;
+                // editor_paper.view.draw(path);
+            } else if (mode == "select") {
+                if (paperJSPoint) {
+            //         // Update the point handle
+            //         // replace me
+                    paperJSPoint.point = event.point;
+                    segment.update();
+                } 
+            }
+            // Update the zoom canvas
+            var newPos1 = segment.getPaperJSLine().segments[0].point - raster.bounds.point;
+            var newPos2 = segment.getPaperJSLine().segments[1].point - raster.bounds.point;
+            updateZoom(zoom1_paper, newPos1, path.strokeColor);
+            updateZoom(zoom2_paper, newPos2, path.strokeColor);
+            
+        }
+
+        editor_tool.onMouseUp = function(event) {
+            if (mode.substring(0, 3) == "add") {
+                segment.setPt2(event.point);
+                if (mode == "add2") {
+                    changeMode(prevMode);
+                }
+                
+                // A segment should be longer than 15 pixels
+                if (segment.getNorm1() > 15) {
+                    segments.add(segment);
+                    save();
+                } else {
+                    console.debug("Too short segment "+segment.getNorm1());
+                    path.remove();
+                }
+            }
+        };
+
+        function save() {
+            var exported_segments = segments.export();
+            var jsonData = JSON.stringify({image: $('#image').prop('src'),
+                                           data: {segments: exported_segments // Later add the spatial layout
+                                           }
+                                       });
+            console.debug("exported segments: "+jsonData);
+            // FIXME URL
+            $.ajax({
+                type: "POST",
+                url: "/save", // FIXME
+                contentType: "application/json",
+                data: jsonData,
+                dataType: "text",
+                success: function () {
+                    $("#saveLabel").text("Saved"); // TODO: add date time
+                },
+                error: function () { 
+                    $("#saveLabel").text("Failed to save"); // TODO: should be red
+                }
+            });
+        }
+
+        $("#saveButton").click(function (evt) {
+            save();
+        });
+
+        $("#nextImage").click(function (evt) {
+            window.location.href = "/next";
+        });
+
+        $("#prevImage").click(function (evt) {
+            window.location.href = "/prev";
+        });
+
+        $("input[name=display]").click(function (evt) {
+            var type = evt.target.value;
+            if (type == "line") {
+                segments.setLinesDisplay(true);
+            } else {
+                segments.setLinesDisplay(false);
+            }
+            if (type == "sector") {
+                segments.setSectorsDisplay(true);
+            } else {
+                segments.setSectorsDisplay(false);
+            }
+            editor_paper.view.draw();
+        });
+
+        $('#scale').bind("input",function(evt) {
+            editor_paper.view.zoom = evt.target.valueAsNumber/4;
+            bounds = computeViewSegmentsBounds(editor_paper.view);
+            segments.updateAll();
+            editor_paper.view.draw();
+        });
+
+        function changeMode(newMode) {
+            editor_paper.project.activeLayer.selected = false;
+            if (newMode != "add2") {
+                $("#radio_"+newMode).prop("checked", true);
+            } else {
+                $("#radio_add").prop("checked", true);
+            }
+            prevMode = mode;
+            mode = newMode;
+        }
+
+        $('input[name=mode]').click(function(evt) {
+            changeMode(evt.target.value);
+        });
+
+        $('input[name=vp_type]').click(function(evt) {
+            // // FIXME refactor vp_type to line_dir
+            vp_type = parseInt(evt.target.value);
+
+            // Change the type of the selected segment
+            if (mode == "select") {
+                if (segment != null) {
+                    segment.setLineType(vp_type);
+                    editor_paper.view.draw(segment.getPaperJSLine());
+                }
+            }
+        });
+
+    </script>
+</head>
+<body>
+    <p>Shift+click to add a line segment in selection mode. Hold the left mouse button to draw the line segment.</p>
+    <p>Alt+click to delete a line segment</p>
+
+    <div>
+        <input type="radio" id="radio_select" name="mode" value="select" checked>
+        <label for="radio_select">Selection mode</label>
+        <input type="radio" id="radio_add" name="mode"value="add">
+        <label for="radio_add">Insertion mode</label>
+
+        zoom: <input id="scale" type="range" min="1" max="10" value="4" step="0.5" /> 
+
+        <input type="radio" id="radio_line" name="display" value="line">
+        <label for="radio_line">Lines display</label>
+        <input type="radio" id="radio_segment" name="display" value="segment" checked>
+        <label for="radio_segment">Line segments display</label>
+        <input type="radio" id="radio_sector" name="display" value="sector">
+        <label for="radio_sector">Double wedge display</label>
+        <!-- We could both display segment/lines and sectors ! -->
+
+        <button id="saveButton">Save</button><span id="saveLabel"></span>
+        <button id="prevImage">Previous image</button>
+        <button id="nextImage">Next image</button>
+    </div>
+    
+    <div>
+        Line converging to:
+        <input type="radio" id="radio_vp1" name="vp_type" value="0" checked>
+        <label for="radio_vp1" style="color:#00CC00">VP z</label>
+        <input type="radio" id="radio_vp2" name="vp_type"value="1">
+        <label for="radio_vp2" style="color:#CC0000">Zenith</label>
+        <input type="radio" id="radio_vp3" name="vp_type"value="2">
+        <label for="radio_vp3" style="color:#0000CC">VP x</label>
+    </div>
+    
+    <div>
+        <div style="float: left; width: 70%">
+            <canvas id="editor_canvas" style="display: inline-block;position: relative; width: 100%" ></canvas>
+        </div>
+        <div style="float: right; width: 28%">
+            <canvas id="zoom1_canvas" style="background-color: rgba(158, 167, 184, 0.2); width: 90%; height: 49%"></canvas>
+            <canvas id="zoom2_canvas" style="background-color: rgba(158, 167, 184, 0.2); width: 90%; height: 49%"></canvas>
+            <!-- <canvas id="zoom2_canvas" style="background-color: rgba(158, 167, 184, 0.2)" resize></canvas> -->
+        </div>
+    </div>
+    <img class="hidden" id="image" src="/image_demo.jpg"  style="display:None"></img> 
+</body>
+</html>

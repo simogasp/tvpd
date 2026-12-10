@@ -1,0 +1,271 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>USING THE DATASET</title><meta name="generator" content="MATLAB 8.0"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2015-03-18"><meta name="DC.source" content="demo_load_dataset.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, tt, code { font-size:12px; }
+pre { margin:0px 0px 20px; }
+pre.error { color:red; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>USING THE DATASET</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Loading</a></li><li><a href="#2">Details on the data</a></li><li><a href="#3">Display</a></li></ul></div><h2>Loading<a name="1"></a></h2><pre class="codeinput"><span class="comment">% Take account of all folders and subfolders of code</span>
+init;
+
+<span class="comment">% Helper class to load a photo, the ground truth line segment, camera parameters, IMU data, compute the line equations</span>
+<span class="comment">% from the segments, ...</span>
+d=DatasetLoaderToulouse();
+
+<span class="comment">% Access ImageData by index (here we ask to retrieve the 1st photo and associated data of the dataset).</span>
+imgData = d.getImageDataAtIndex(3);
+
+<span class="comment">% Alternative: access ImageData by the name of the photo</span>
+imgData = d.getImageDataAtImageName(<span class="string">'img_1295'</span>);
+
+width = size(imgData.img, 2);
+height = size(imgData.img, 1);
+</pre><h2>Details on the data<a name="2"></a></h2><pre class="codeinput"><span class="comment">% The img (just printing the size here</span>
+size(imgData.img)
+
+<span class="comment">% The camera intrinsics</span>
+K = imgData.K
+
+<span class="comment">% The line segments</span>
+lines = imgData.lines
+
+<span class="comment">% The lines associated to the lines</span>
+linesEq = imgData.linesEq
+
+<span class="comment">% The name of the image</span>
+name = imgData.name
+
+<span class="comment">% The rotation privided by the IMU</span>
+R_imu = imgData.R_imu
+
+<span class="comment">% Vanishing point associated with each of the n line segments</span>
+vp_association = imgData.vp_association
+</pre><pre class="codeoutput">
+ans =
+
+        1080        1920           3
+
+
+K =
+
+   1.0e+03 *
+
+    1.7572         0    0.9748
+         0    1.7532    0.5463
+         0         0    0.0010
+
+
+lines =
+
+           1         995         709         366
+         265        1078         789         398
+         807        1077         943         483
+        1854         865        1548         567
+         276         542         218           1
+         359           1         404         474
+        1429           1        1392         510
+           9         992        1918        1023
+         381         535        1346         540
+        1795         816         224         797
+
+
+linesEq =
+
+         629         708     -705089
+         680         524     -745072
+         594         136     -625830
+         298        -306     -287802
+         541         -58     -117880
+        -473          45      169762
+        -509         -37      727398
+         -31        1909    -1893449
+          -5         965     -514370
+          19       -1571     1247831
+
+
+name =
+
+img_1295
+
+
+R_imu =
+
+   -0.3452   -0.9380   -0.0316
+   -0.2458    0.1229   -0.9615
+    0.9058   -0.3241   -0.2730
+
+
+vp_association =
+
+  Columns 1 through 3
+
+                    1                    1                    1
+
+  Columns 4 through 6
+
+                    1                    2                    2
+
+  Columns 7 through 9
+
+                    2                    3                    3
+
+  Column 10
+
+                    3
+
+</pre><h2>Display<a name="3"></a></h2><pre class="codeinput">axis([1 width 1 height]);
+color = [<span class="string">'r'</span>, <span class="string">'g'</span>, <span class="string">'b'</span>];
+
+hold <span class="string">on</span>;
+imagesc(imgData.img);
+
+<span class="comment">% Display the ground truth line segments</span>
+<span class="keyword">for</span> i=1:size(imgData.lines,1)
+    plot(imgData.lines(i,[1,3]), imgData.lines(i,[2,4]), color(imgData.vp_association(i)));
+    hline(cross([imgData.lines(i,1:2) 1]', [imgData.lines(i,3:4) 1]'), <span class="string">'LineStyle'</span>, <span class="string">'--'</span>, <span class="string">'Color'</span>, color(imgData.vp_association(i)));
+<span class="keyword">end</span>
+
+<span class="comment">% Display the horizon and the zenith compute from the IMU data</span>
+zenith  = imgData.K * imgData.R_imu * [0 ; 0 ; -1];
+zenith  = zenith / zenith(3);
+horizon = imgData.Kinv' * imgData.R_imu * [0 ; 0 ; -1];
+pzenith = plot( zenith(1), zenith(2), <span class="string">'s'</span>, <span class="string">'LineWidth'</span>,1, <span class="string">'MarkerEdgeColor'</span>,<span class="string">'k'</span>, <span class="string">'MarkerFaceColor'</span>, <span class="string">'c'</span>, <span class="string">'MarkerSize'</span>,6);
+phorizon = hline(horizon, <span class="string">'color'</span>, <span class="string">'c'</span>, <span class="string">'LineWidth'</span>,2);
+
+legend(gca, [pzenith, phorizon], <span class="string">'Zenith (IMU)'</span>, <span class="string">'Horizon (IMU)'</span>);
+axis <span class="string">ij</span>;
+hold <span class="string">off</span>;
+</pre><img vspace="5" hspace="5" src="demo_load_dataset_01.png" alt=""> <p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2012b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% USING THE DATASET
+
+%% Loading
+
+% Take account of all folders and subfolders of code
+init;
+
+% Helper class to load a photo, the ground truth line segment, camera parameters, IMU data, compute the line equations
+% from the segments, ...
+d=DatasetLoaderToulouse();
+
+% Access ImageData by index (here we ask to retrieve the 1st photo and associated data of the dataset).
+imgData = d.getImageDataAtIndex(3);
+
+% Alternative: access ImageData by the name of the photo
+imgData = d.getImageDataAtImageName('img_1295');
+
+width = size(imgData.img, 2);
+height = size(imgData.img, 1);
+
+%% Details on the data
+
+% The img (just printing the size here
+size(imgData.img)
+
+% The camera intrinsics
+K = imgData.K
+
+% The line segments
+lines = imgData.lines
+
+% The lines associated to the lines
+linesEq = imgData.linesEq
+
+% The name of the image
+name = imgData.name
+
+% The rotation privided by the IMU
+R_imu = imgData.R_imu
+
+% Vanishing point associated with each of the n line segments
+vp_association = imgData.vp_association
+
+
+%% Display
+
+
+axis([1 width 1 height]);
+color = ['r', 'g', 'b'];
+
+hold on;
+imagesc(imgData.img);
+
+% Display the ground truth line segments
+for i=1:size(imgData.lines,1)
+    plot(imgData.lines(i,[1,3]), imgData.lines(i,[2,4]), color(imgData.vp_association(i)));
+    hline(cross([imgData.lines(i,1:2) 1]', [imgData.lines(i,3:4) 1]'), 'LineStyle', 'REPLACE_WITH_DASH_DASH', 'Color', color(imgData.vp_association(i)));
+end
+
+% Display the horizon and the zenith compute from the IMU data 
+zenith  = imgData.K * imgData.R_imu * [0 ; 0 ; -1];
+zenith  = zenith / zenith(3);
+horizon = imgData.Kinv' * imgData.R_imu * [0 ; 0 ; -1];
+pzenith = plot( zenith(1), zenith(2), 's', 'LineWidth',1, 'MarkerEdgeColor','k', 'MarkerFaceColor', 'c', 'MarkerSize',6);
+phorizon = hline(horizon, 'color', 'c', 'LineWidth',2);
+
+legend(gca, [pzenith, phorizon], 'Zenith (IMU)', 'Horizon (IMU)');
+axis ij;
+hold off;
+
+##### SOURCE END #####
+--></body></html>

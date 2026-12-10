@@ -1,0 +1,1648 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8E0E13BF18F2F9590063DD2C /* MotionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E0E13BE18F2F9590063DD2C /* MotionManager.m */; };
+		8E5CD0AB1A0BE91800AD24BF /* Array in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF421A0BE91800AD24BF /* Array */; };
+		8E5CD0AC1A0BE91800AD24BF /* Cholesky in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF431A0BE91800AD24BF /* Cholesky */; };
+		8E5CD0AD1A0BE91800AD24BF /* CholmodSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF441A0BE91800AD24BF /* CholmodSupport */; };
+		8E5CD0AE1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF451A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0AF1A0BE91800AD24BF /* Core in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF461A0BE91800AD24BF /* Core */; };
+		8E5CD0B01A0BE91800AD24BF /* Dense in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF471A0BE91800AD24BF /* Dense */; };
+		8E5CD0B11A0BE91800AD24BF /* Eigen in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF481A0BE91800AD24BF /* Eigen */; };
+		8E5CD0B21A0BE91800AD24BF /* Eigen2Support in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF491A0BE91800AD24BF /* Eigen2Support */; };
+		8E5CD0B31A0BE91800AD24BF /* Eigenvalues in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4A1A0BE91800AD24BF /* Eigenvalues */; };
+		8E5CD0B41A0BE91800AD24BF /* Geometry in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4B1A0BE91800AD24BF /* Geometry */; };
+		8E5CD0B51A0BE91800AD24BF /* Householder in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4C1A0BE91800AD24BF /* Householder */; };
+		8E5CD0B61A0BE91800AD24BF /* IterativeLinearSolvers in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4D1A0BE91800AD24BF /* IterativeLinearSolvers */; };
+		8E5CD0B71A0BE91800AD24BF /* Jacobi in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4E1A0BE91800AD24BF /* Jacobi */; };
+		8E5CD0B81A0BE91800AD24BF /* LeastSquares in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF4F1A0BE91800AD24BF /* LeastSquares */; };
+		8E5CD0B91A0BE91800AD24BF /* LU in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF501A0BE91800AD24BF /* LU */; };
+		8E5CD0BA1A0BE91800AD24BF /* MetisSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF511A0BE91800AD24BF /* MetisSupport */; };
+		8E5CD0BB1A0BE91800AD24BF /* OrderingMethods in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF521A0BE91800AD24BF /* OrderingMethods */; };
+		8E5CD0BC1A0BE91800AD24BF /* PardisoSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF531A0BE91800AD24BF /* PardisoSupport */; };
+		8E5CD0BD1A0BE91800AD24BF /* PaStiXSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF541A0BE91800AD24BF /* PaStiXSupport */; };
+		8E5CD0BE1A0BE91800AD24BF /* QR in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF551A0BE91800AD24BF /* QR */; };
+		8E5CD0BF1A0BE91800AD24BF /* QtAlignedMalloc in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF561A0BE91800AD24BF /* QtAlignedMalloc */; };
+		8E5CD0C01A0BE91800AD24BF /* Sparse in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF571A0BE91800AD24BF /* Sparse */; };
+		8E5CD0C11A0BE91800AD24BF /* SparseCholesky in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF581A0BE91800AD24BF /* SparseCholesky */; };
+		8E5CD0C21A0BE91800AD24BF /* SparseCore in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF591A0BE91800AD24BF /* SparseCore */; };
+		8E5CD0C31A0BE91800AD24BF /* SparseLU in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF5A1A0BE91800AD24BF /* SparseLU */; };
+		8E5CD0C41A0BE91800AD24BF /* SparseQR in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF5B1A0BE91800AD24BF /* SparseQR */; };
+		8E5CD0C51A0BE91800AD24BF /* SPQRSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF5C1A0BE91800AD24BF /* SPQRSupport */; };
+		8E5CD0C61A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF5F1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0C71A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF651A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0C81A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF661A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0C91A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF6A1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CA1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF6D1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CB1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF6F1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CC1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF721A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CD1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF761A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CE1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCF821A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0CF1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCFA51A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D01A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCFCE1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D11A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCFDF1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D21A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCFE61A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D31A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CCFFC1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D41A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD00F1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D51A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0111A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D61A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0201A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D71A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0261A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D81A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD02B1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0D91A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD02F1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DA1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0311A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DB1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0381A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DC1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD03C1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DD1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0431A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DE1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0471A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0DF1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD04A1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E01A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0501A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E11A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0561A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E21A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD05D1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E31A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0621A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E41A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD07C1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E51A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD08F1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E61A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0921A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E71A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0951A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E81A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD09B1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0E91A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD09E1A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0EA1A0BE91800AD24BF /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A31A0BE91800AD24BF /* CMakeLists.txt */; };
+		8E5CD0EB1A0BE91800AD24BF /* StdDeque in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A51A0BE91800AD24BF /* StdDeque */; };
+		8E5CD0EC1A0BE91800AD24BF /* StdList in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A61A0BE91800AD24BF /* StdList */; };
+		8E5CD0ED1A0BE91800AD24BF /* StdVector in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A71A0BE91800AD24BF /* StdVector */; };
+		8E5CD0EE1A0BE91800AD24BF /* SuperLUSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A81A0BE91800AD24BF /* SuperLUSupport */; };
+		8E5CD0EF1A0BE91800AD24BF /* SVD in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0A91A0BE91800AD24BF /* SVD */; };
+		8E5CD0F01A0BE91800AD24BF /* UmfPackSupport in Resources */ = {isa = PBXBuildFile; fileRef = 8E5CD0AA1A0BE91800AD24BF /* UmfPackSupport */; };
+		8E8AAAF018D8485100C26767 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAAEF18D8485100C26767 /* Foundation.framework */; };
+		8E8AAAF218D8485100C26767 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAAF118D8485100C26767 /* CoreGraphics.framework */; };
+		8E8AAAF418D8485100C26767 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAAF318D8485100C26767 /* UIKit.framework */; };
+		8E8AAAFA18D8485100C26767 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E8AAAF818D8485100C26767 /* InfoPlist.strings */; };
+		8E8AAAFC18D8485100C26767 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E8AAAFB18D8485100C26767 /* main.m */; };
+		8E8AAB0018D8485100C26767 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E8AAAFF18D8485100C26767 /* AppDelegate.m */; };
+		8E8AAB0318D8485100C26767 /* Main_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E8AAB0118D8485100C26767 /* Main_iPhone.storyboard */; };
+		8E8AAB0618D8485100C26767 /* Main_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E8AAB0418D8485100C26767 /* Main_iPad.storyboard */; };
+		8E8AAB0918D8485100C26767 /* ViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8E8AAB0818D8485100C26767 /* ViewController.mm */; };
+		8E8AAB0B18D8485100C26767 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E8AAB0A18D8485100C26767 /* Images.xcassets */; };
+		8E8AAB1218D8485200C26767 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAB1118D8485200C26767 /* XCTest.framework */; };
+		8E8AAB1318D8485200C26767 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAAEF18D8485100C26767 /* Foundation.framework */; };
+		8E8AAB1418D8485200C26767 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAAF318D8485100C26767 /* UIKit.framework */; };
+		8E8AAB1C18D8485200C26767 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E8AAB1A18D8485200C26767 /* InfoPlist.strings */; };
+		8E8AAB1E18D8485200C26767 /* CaptureWithIMUTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E8AAB1D18D8485200C26767 /* CaptureWithIMUTests.m */; };
+		8E8AAB2918D8487300C26767 /* capture.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E8AAB2818D8487300C26767 /* capture.m */; };
+		8E8AAB2E18D84F3900C26767 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAB2D18D84F3900C26767 /* ImageIO.framework */; };
+		8E8AAB3018D8534800C26767 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAB2F18D8534800C26767 /* CoreMedia.framework */; };
+		8E8AAB3218D8535300C26767 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAB3118D8535300C26767 /* CoreImage.framework */; };
+		8E8AAB3418D8535F00C26767 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E8AAB3318D8535F00C26767 /* CoreVideo.framework */; };
+		8EC43FD218EF2037002A46F2 /* AssetsLibrary.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC43FD118EF2037002A46F2 /* AssetsLibrary.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8E8AAB1518D8485200C26767 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8E8AAAE418D8485100C26767 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8E8AAAEB18D8485100C26767;
+			remoteInfo = CaptureWithIMU;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		8E0E13BD18F2F9590063DD2C /* MotionManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MotionManager.h; sourceTree = "<group>"; };
+		8E0E13BE18F2F9590063DD2C /* MotionManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MotionManager.m; sourceTree = "<group>"; };
+		8E5CCF421A0BE91800AD24BF /* Array */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Array; sourceTree = "<group>"; };
+		8E5CCF431A0BE91800AD24BF /* Cholesky */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Cholesky; sourceTree = "<group>"; };
+		8E5CCF441A0BE91800AD24BF /* CholmodSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CholmodSupport; sourceTree = "<group>"; };
+		8E5CCF451A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF461A0BE91800AD24BF /* Core */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Core; sourceTree = "<group>"; };
+		8E5CCF471A0BE91800AD24BF /* Dense */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Dense; sourceTree = "<group>"; };
+		8E5CCF481A0BE91800AD24BF /* Eigen */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Eigen; sourceTree = "<group>"; };
+		8E5CCF491A0BE91800AD24BF /* Eigen2Support */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Eigen2Support; sourceTree = "<group>"; };
+		8E5CCF4A1A0BE91800AD24BF /* Eigenvalues */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Eigenvalues; sourceTree = "<group>"; };
+		8E5CCF4B1A0BE91800AD24BF /* Geometry */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Geometry; sourceTree = "<group>"; };
+		8E5CCF4C1A0BE91800AD24BF /* Householder */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Householder; sourceTree = "<group>"; };
+		8E5CCF4D1A0BE91800AD24BF /* IterativeLinearSolvers */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = IterativeLinearSolvers; sourceTree = "<group>"; };
+		8E5CCF4E1A0BE91800AD24BF /* Jacobi */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Jacobi; sourceTree = "<group>"; };
+		8E5CCF4F1A0BE91800AD24BF /* LeastSquares */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LeastSquares; sourceTree = "<group>"; };
+		8E5CCF501A0BE91800AD24BF /* LU */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LU; sourceTree = "<group>"; };
+		8E5CCF511A0BE91800AD24BF /* MetisSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = MetisSupport; sourceTree = "<group>"; };
+		8E5CCF521A0BE91800AD24BF /* OrderingMethods */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = OrderingMethods; sourceTree = "<group>"; };
+		8E5CCF531A0BE91800AD24BF /* PardisoSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = PardisoSupport; sourceTree = "<group>"; };
+		8E5CCF541A0BE91800AD24BF /* PaStiXSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = PaStiXSupport; sourceTree = "<group>"; };
+		8E5CCF551A0BE91800AD24BF /* QR */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = QR; sourceTree = "<group>"; };
+		8E5CCF561A0BE91800AD24BF /* QtAlignedMalloc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = QtAlignedMalloc; sourceTree = "<group>"; };
+		8E5CCF571A0BE91800AD24BF /* Sparse */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Sparse; sourceTree = "<group>"; };
+		8E5CCF581A0BE91800AD24BF /* SparseCholesky */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SparseCholesky; sourceTree = "<group>"; };
+		8E5CCF591A0BE91800AD24BF /* SparseCore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SparseCore; sourceTree = "<group>"; };
+		8E5CCF5A1A0BE91800AD24BF /* SparseLU */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SparseLU; sourceTree = "<group>"; };
+		8E5CCF5B1A0BE91800AD24BF /* SparseQR */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SparseQR; sourceTree = "<group>"; };
+		8E5CCF5C1A0BE91800AD24BF /* SPQRSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SPQRSupport; sourceTree = "<group>"; };
+		8E5CCF5F1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF601A0BE91800AD24BF /* LDLT.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LDLT.h; sourceTree = "<group>"; };
+		8E5CCF611A0BE91800AD24BF /* LLT.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLT.h; sourceTree = "<group>"; };
+		8E5CCF621A0BE91800AD24BF /* LLT_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLT_MKL.h; sourceTree = "<group>"; };
+		8E5CCF641A0BE91800AD24BF /* CholmodSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CholmodSupport.h; sourceTree = "<group>"; };
+		8E5CCF651A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF661A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF6A1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF6B1A0BE91800AD24BF /* Complex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Complex.h; sourceTree = "<group>"; };
+		8E5CCF6C1A0BE91800AD24BF /* PacketMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PacketMath.h; sourceTree = "<group>"; };
+		8E5CCF6D1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF6F1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF701A0BE91800AD24BF /* Settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
+		8E5CCF721A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF731A0BE91800AD24BF /* Complex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Complex.h; sourceTree = "<group>"; };
+		8E5CCF741A0BE91800AD24BF /* PacketMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PacketMath.h; sourceTree = "<group>"; };
+		8E5CCF761A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF771A0BE91800AD24BF /* Complex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Complex.h; sourceTree = "<group>"; };
+		8E5CCF781A0BE91800AD24BF /* MathFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathFunctions.h; sourceTree = "<group>"; };
+		8E5CCF791A0BE91800AD24BF /* PacketMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PacketMath.h; sourceTree = "<group>"; };
+		8E5CCF7A1A0BE91800AD24BF /* Array.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Array.h; sourceTree = "<group>"; };
+		8E5CCF7B1A0BE91800AD24BF /* ArrayBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArrayBase.h; sourceTree = "<group>"; };
+		8E5CCF7C1A0BE91800AD24BF /* ArrayWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArrayWrapper.h; sourceTree = "<group>"; };
+		8E5CCF7D1A0BE91800AD24BF /* Assign.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Assign.h; sourceTree = "<group>"; };
+		8E5CCF7E1A0BE91800AD24BF /* Assign_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Assign_MKL.h; sourceTree = "<group>"; };
+		8E5CCF7F1A0BE91800AD24BF /* BandMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BandMatrix.h; sourceTree = "<group>"; };
+		8E5CCF801A0BE91800AD24BF /* Block.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Block.h; sourceTree = "<group>"; };
+		8E5CCF811A0BE91800AD24BF /* BooleanRedux.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BooleanRedux.h; sourceTree = "<group>"; };
+		8E5CCF821A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCF831A0BE91800AD24BF /* CommaInitializer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommaInitializer.h; sourceTree = "<group>"; };
+		8E5CCF841A0BE91800AD24BF /* CoreIterators.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreIterators.h; sourceTree = "<group>"; };
+		8E5CCF851A0BE91800AD24BF /* CwiseBinaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CwiseBinaryOp.h; sourceTree = "<group>"; };
+		8E5CCF861A0BE91800AD24BF /* CwiseNullaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CwiseNullaryOp.h; sourceTree = "<group>"; };
+		8E5CCF871A0BE91800AD24BF /* CwiseUnaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CwiseUnaryOp.h; sourceTree = "<group>"; };
+		8E5CCF881A0BE91800AD24BF /* CwiseUnaryView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CwiseUnaryView.h; sourceTree = "<group>"; };
+		8E5CCF891A0BE91800AD24BF /* DenseBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DenseBase.h; sourceTree = "<group>"; };
+		8E5CCF8A1A0BE91800AD24BF /* DenseCoeffsBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DenseCoeffsBase.h; sourceTree = "<group>"; };
+		8E5CCF8B1A0BE91800AD24BF /* DenseStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DenseStorage.h; sourceTree = "<group>"; };
+		8E5CCF8C1A0BE91800AD24BF /* Diagonal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Diagonal.h; sourceTree = "<group>"; };
+		8E5CCF8D1A0BE91800AD24BF /* DiagonalMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DiagonalMatrix.h; sourceTree = "<group>"; };
+		8E5CCF8E1A0BE91800AD24BF /* DiagonalProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DiagonalProduct.h; sourceTree = "<group>"; };
+		8E5CCF8F1A0BE91800AD24BF /* Dot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Dot.h; sourceTree = "<group>"; };
+		8E5CCF901A0BE91800AD24BF /* EigenBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EigenBase.h; sourceTree = "<group>"; };
+		8E5CCF911A0BE91800AD24BF /* Flagged.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagged.h; sourceTree = "<group>"; };
+		8E5CCF921A0BE91800AD24BF /* ForceAlignedAccess.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ForceAlignedAccess.h; sourceTree = "<group>"; };
+		8E5CCF931A0BE91800AD24BF /* Functors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Functors.h; sourceTree = "<group>"; };
+		8E5CCF941A0BE91800AD24BF /* Fuzzy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Fuzzy.h; sourceTree = "<group>"; };
+		8E5CCF951A0BE91800AD24BF /* GeneralProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralProduct.h; sourceTree = "<group>"; };
+		8E5CCF961A0BE91800AD24BF /* GenericPacketMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GenericPacketMath.h; sourceTree = "<group>"; };
+		8E5CCF971A0BE91800AD24BF /* GlobalFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GlobalFunctions.h; sourceTree = "<group>"; };
+		8E5CCF981A0BE91800AD24BF /* IO.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IO.h; sourceTree = "<group>"; };
+		8E5CCF991A0BE91800AD24BF /* Map.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Map.h; sourceTree = "<group>"; };
+		8E5CCF9A1A0BE91800AD24BF /* MapBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MapBase.h; sourceTree = "<group>"; };
+		8E5CCF9B1A0BE91800AD24BF /* MathFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathFunctions.h; sourceTree = "<group>"; };
+		8E5CCF9C1A0BE91800AD24BF /* Matrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Matrix.h; sourceTree = "<group>"; };
+		8E5CCF9D1A0BE91800AD24BF /* MatrixBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixBase.h; sourceTree = "<group>"; };
+		8E5CCF9E1A0BE91800AD24BF /* NestByValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NestByValue.h; sourceTree = "<group>"; };
+		8E5CCF9F1A0BE91800AD24BF /* NoAlias.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NoAlias.h; sourceTree = "<group>"; };
+		8E5CCFA01A0BE91800AD24BF /* NumTraits.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumTraits.h; sourceTree = "<group>"; };
+		8E5CCFA11A0BE91800AD24BF /* PermutationMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PermutationMatrix.h; sourceTree = "<group>"; };
+		8E5CCFA21A0BE91800AD24BF /* PlainObjectBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlainObjectBase.h; sourceTree = "<group>"; };
+		8E5CCFA31A0BE91800AD24BF /* ProductBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProductBase.h; sourceTree = "<group>"; };
+		8E5CCFA51A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCFA61A0BE91800AD24BF /* CoeffBasedProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoeffBasedProduct.h; sourceTree = "<group>"; };
+		8E5CCFA71A0BE91800AD24BF /* GeneralBlockPanelKernel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralBlockPanelKernel.h; sourceTree = "<group>"; };
+		8E5CCFA81A0BE91800AD24BF /* GeneralMatrixMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixMatrix.h; sourceTree = "<group>"; };
+		8E5CCFA91A0BE91800AD24BF /* GeneralMatrixMatrix_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixMatrix_MKL.h; sourceTree = "<group>"; };
+		8E5CCFAA1A0BE91800AD24BF /* GeneralMatrixMatrixTriangular.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixMatrixTriangular.h; sourceTree = "<group>"; };
+		8E5CCFAB1A0BE91800AD24BF /* GeneralMatrixMatrixTriangular_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixMatrixTriangular_MKL.h; sourceTree = "<group>"; };
+		8E5CCFAC1A0BE91800AD24BF /* GeneralMatrixVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixVector.h; sourceTree = "<group>"; };
+		8E5CCFAD1A0BE91800AD24BF /* GeneralMatrixVector_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralMatrixVector_MKL.h; sourceTree = "<group>"; };
+		8E5CCFAE1A0BE91800AD24BF /* Parallelizer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Parallelizer.h; sourceTree = "<group>"; };
+		8E5CCFAF1A0BE91800AD24BF /* SelfadjointMatrixMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointMatrixMatrix.h; sourceTree = "<group>"; };
+		8E5CCFB01A0BE91800AD24BF /* SelfadjointMatrixMatrix_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointMatrixMatrix_MKL.h; sourceTree = "<group>"; };
+		8E5CCFB11A0BE91800AD24BF /* SelfadjointMatrixVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointMatrixVector.h; sourceTree = "<group>"; };
+		8E5CCFB21A0BE91800AD24BF /* SelfadjointMatrixVector_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointMatrixVector_MKL.h; sourceTree = "<group>"; };
+		8E5CCFB31A0BE91800AD24BF /* SelfadjointProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointProduct.h; sourceTree = "<group>"; };
+		8E5CCFB41A0BE91800AD24BF /* SelfadjointRank2Update.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfadjointRank2Update.h; sourceTree = "<group>"; };
+		8E5CCFB51A0BE91800AD24BF /* TriangularMatrixMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularMatrixMatrix.h; sourceTree = "<group>"; };
+		8E5CCFB61A0BE91800AD24BF /* TriangularMatrixMatrix_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularMatrixMatrix_MKL.h; sourceTree = "<group>"; };
+		8E5CCFB71A0BE91800AD24BF /* TriangularMatrixVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularMatrixVector.h; sourceTree = "<group>"; };
+		8E5CCFB81A0BE91800AD24BF /* TriangularMatrixVector_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularMatrixVector_MKL.h; sourceTree = "<group>"; };
+		8E5CCFB91A0BE91800AD24BF /* TriangularSolverMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularSolverMatrix.h; sourceTree = "<group>"; };
+		8E5CCFBA1A0BE91800AD24BF /* TriangularSolverMatrix_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularSolverMatrix_MKL.h; sourceTree = "<group>"; };
+		8E5CCFBB1A0BE91800AD24BF /* TriangularSolverVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularSolverVector.h; sourceTree = "<group>"; };
+		8E5CCFBC1A0BE91800AD24BF /* Random.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Random.h; sourceTree = "<group>"; };
+		8E5CCFBD1A0BE91800AD24BF /* Redux.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Redux.h; sourceTree = "<group>"; };
+		8E5CCFBE1A0BE91800AD24BF /* Ref.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Ref.h; sourceTree = "<group>"; };
+		8E5CCFBF1A0BE91800AD24BF /* Replicate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Replicate.h; sourceTree = "<group>"; };
+		8E5CCFC01A0BE91800AD24BF /* ReturnByValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReturnByValue.h; sourceTree = "<group>"; };
+		8E5CCFC11A0BE91800AD24BF /* Reverse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Reverse.h; sourceTree = "<group>"; };
+		8E5CCFC21A0BE91800AD24BF /* Select.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Select.h; sourceTree = "<group>"; };
+		8E5CCFC31A0BE91800AD24BF /* SelfAdjointView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfAdjointView.h; sourceTree = "<group>"; };
+		8E5CCFC41A0BE91800AD24BF /* SelfCwiseBinaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfCwiseBinaryOp.h; sourceTree = "<group>"; };
+		8E5CCFC51A0BE91800AD24BF /* SolveTriangular.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SolveTriangular.h; sourceTree = "<group>"; };
+		8E5CCFC61A0BE91800AD24BF /* StableNorm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StableNorm.h; sourceTree = "<group>"; };
+		8E5CCFC71A0BE91800AD24BF /* Stride.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Stride.h; sourceTree = "<group>"; };
+		8E5CCFC81A0BE91800AD24BF /* Swap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Swap.h; sourceTree = "<group>"; };
+		8E5CCFC91A0BE91800AD24BF /* Transpose.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transpose.h; sourceTree = "<group>"; };
+		8E5CCFCA1A0BE91800AD24BF /* Transpositions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transpositions.h; sourceTree = "<group>"; };
+		8E5CCFCB1A0BE91800AD24BF /* TriangularMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularMatrix.h; sourceTree = "<group>"; };
+		8E5CCFCD1A0BE91800AD24BF /* BlasUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BlasUtil.h; sourceTree = "<group>"; };
+		8E5CCFCE1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCFCF1A0BE91800AD24BF /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
+		8E5CCFD01A0BE91800AD24BF /* DisableStupidWarnings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DisableStupidWarnings.h; sourceTree = "<group>"; };
+		8E5CCFD11A0BE91800AD24BF /* ForwardDeclarations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ForwardDeclarations.h; sourceTree = "<group>"; };
+		8E5CCFD21A0BE91800AD24BF /* Macros.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Macros.h; sourceTree = "<group>"; };
+		8E5CCFD31A0BE91800AD24BF /* Memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Memory.h; sourceTree = "<group>"; };
+		8E5CCFD41A0BE91800AD24BF /* Meta.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Meta.h; sourceTree = "<group>"; };
+		8E5CCFD51A0BE91800AD24BF /* MKL_support.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKL_support.h; sourceTree = "<group>"; };
+		8E5CCFD61A0BE91800AD24BF /* NonMPL2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NonMPL2.h; sourceTree = "<group>"; };
+		8E5CCFD71A0BE91800AD24BF /* ReenableStupidWarnings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReenableStupidWarnings.h; sourceTree = "<group>"; };
+		8E5CCFD81A0BE91800AD24BF /* StaticAssert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StaticAssert.h; sourceTree = "<group>"; };
+		8E5CCFD91A0BE91800AD24BF /* XprHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XprHelper.h; sourceTree = "<group>"; };
+		8E5CCFDA1A0BE91800AD24BF /* VectorBlock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorBlock.h; sourceTree = "<group>"; };
+		8E5CCFDB1A0BE91800AD24BF /* VectorwiseOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorwiseOp.h; sourceTree = "<group>"; };
+		8E5CCFDC1A0BE91800AD24BF /* Visitor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Visitor.h; sourceTree = "<group>"; };
+		8E5CCFDE1A0BE91800AD24BF /* Block.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Block.h; sourceTree = "<group>"; };
+		8E5CCFDF1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCFE01A0BE91800AD24BF /* Cwise.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Cwise.h; sourceTree = "<group>"; };
+		8E5CCFE11A0BE91800AD24BF /* CwiseOperators.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CwiseOperators.h; sourceTree = "<group>"; };
+		8E5CCFE31A0BE91800AD24BF /* AlignedBox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlignedBox.h; sourceTree = "<group>"; };
+		8E5CCFE41A0BE91800AD24BF /* All.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = All.h; sourceTree = "<group>"; };
+		8E5CCFE51A0BE91800AD24BF /* AngleAxis.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AngleAxis.h; sourceTree = "<group>"; };
+		8E5CCFE61A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCFE71A0BE91800AD24BF /* Hyperplane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Hyperplane.h; sourceTree = "<group>"; };
+		8E5CCFE81A0BE91800AD24BF /* ParametrizedLine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ParametrizedLine.h; sourceTree = "<group>"; };
+		8E5CCFE91A0BE91800AD24BF /* Quaternion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Quaternion.h; sourceTree = "<group>"; };
+		8E5CCFEA1A0BE91800AD24BF /* Rotation2D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Rotation2D.h; sourceTree = "<group>"; };
+		8E5CCFEB1A0BE91800AD24BF /* RotationBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RotationBase.h; sourceTree = "<group>"; };
+		8E5CCFEC1A0BE91800AD24BF /* Scaling.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Scaling.h; sourceTree = "<group>"; };
+		8E5CCFED1A0BE91800AD24BF /* Transform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transform.h; sourceTree = "<group>"; };
+		8E5CCFEE1A0BE91800AD24BF /* Translation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Translation.h; sourceTree = "<group>"; };
+		8E5CCFEF1A0BE91800AD24BF /* Lazy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Lazy.h; sourceTree = "<group>"; };
+		8E5CCFF01A0BE91800AD24BF /* LeastSquares.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LeastSquares.h; sourceTree = "<group>"; };
+		8E5CCFF11A0BE91800AD24BF /* LU.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LU.h; sourceTree = "<group>"; };
+		8E5CCFF21A0BE91800AD24BF /* Macros.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Macros.h; sourceTree = "<group>"; };
+		8E5CCFF31A0BE91800AD24BF /* MathFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathFunctions.h; sourceTree = "<group>"; };
+		8E5CCFF41A0BE91800AD24BF /* Memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Memory.h; sourceTree = "<group>"; };
+		8E5CCFF51A0BE91800AD24BF /* Meta.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Meta.h; sourceTree = "<group>"; };
+		8E5CCFF61A0BE91800AD24BF /* Minor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Minor.h; sourceTree = "<group>"; };
+		8E5CCFF71A0BE91800AD24BF /* QR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QR.h; sourceTree = "<group>"; };
+		8E5CCFF81A0BE91800AD24BF /* SVD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVD.h; sourceTree = "<group>"; };
+		8E5CCFF91A0BE91800AD24BF /* TriangularSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularSolver.h; sourceTree = "<group>"; };
+		8E5CCFFA1A0BE91800AD24BF /* VectorBlock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorBlock.h; sourceTree = "<group>"; };
+		8E5CCFFC1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CCFFD1A0BE91800AD24BF /* ComplexEigenSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ComplexEigenSolver.h; sourceTree = "<group>"; };
+		8E5CCFFE1A0BE91800AD24BF /* ComplexSchur.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ComplexSchur.h; sourceTree = "<group>"; };
+		8E5CCFFF1A0BE91800AD24BF /* ComplexSchur_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ComplexSchur_MKL.h; sourceTree = "<group>"; };
+		8E5CD0001A0BE91800AD24BF /* EigenSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EigenSolver.h; sourceTree = "<group>"; };
+		8E5CD0011A0BE91800AD24BF /* GeneralizedEigenSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralizedEigenSolver.h; sourceTree = "<group>"; };
+		8E5CD0021A0BE91800AD24BF /* GeneralizedSelfAdjointEigenSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GeneralizedSelfAdjointEigenSolver.h; sourceTree = "<group>"; };
+		8E5CD0031A0BE91800AD24BF /* HessenbergDecomposition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HessenbergDecomposition.h; sourceTree = "<group>"; };
+		8E5CD0041A0BE91800AD24BF /* MatrixBaseEigenvalues.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixBaseEigenvalues.h; sourceTree = "<group>"; };
+		8E5CD0051A0BE91800AD24BF /* RealQZ.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RealQZ.h; sourceTree = "<group>"; };
+		8E5CD0061A0BE91800AD24BF /* RealSchur.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RealSchur.h; sourceTree = "<group>"; };
+		8E5CD0071A0BE91800AD24BF /* RealSchur_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RealSchur_MKL.h; sourceTree = "<group>"; };
+		8E5CD0081A0BE91800AD24BF /* SelfAdjointEigenSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfAdjointEigenSolver.h; sourceTree = "<group>"; };
+		8E5CD0091A0BE91800AD24BF /* SelfAdjointEigenSolver_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelfAdjointEigenSolver_MKL.h; sourceTree = "<group>"; };
+		8E5CD00A1A0BE91800AD24BF /* Tridiagonalization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Tridiagonalization.h; sourceTree = "<group>"; };
+		8E5CD00C1A0BE91800AD24BF /* AlignedBox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlignedBox.h; sourceTree = "<group>"; };
+		8E5CD00D1A0BE91800AD24BF /* AngleAxis.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AngleAxis.h; sourceTree = "<group>"; };
+		8E5CD00F1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0101A0BE91800AD24BF /* Geometry_SSE.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Geometry_SSE.h; sourceTree = "<group>"; };
+		8E5CD0111A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0121A0BE91800AD24BF /* EulerAngles.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EulerAngles.h; sourceTree = "<group>"; };
+		8E5CD0131A0BE91800AD24BF /* Homogeneous.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Homogeneous.h; sourceTree = "<group>"; };
+		8E5CD0141A0BE91800AD24BF /* Hyperplane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Hyperplane.h; sourceTree = "<group>"; };
+		8E5CD0151A0BE91800AD24BF /* OrthoMethods.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OrthoMethods.h; sourceTree = "<group>"; };
+		8E5CD0161A0BE91800AD24BF /* ParametrizedLine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ParametrizedLine.h; sourceTree = "<group>"; };
+		8E5CD0171A0BE91800AD24BF /* Quaternion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Quaternion.h; sourceTree = "<group>"; };
+		8E5CD0181A0BE91800AD24BF /* Rotation2D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Rotation2D.h; sourceTree = "<group>"; };
+		8E5CD0191A0BE91800AD24BF /* RotationBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RotationBase.h; sourceTree = "<group>"; };
+		8E5CD01A1A0BE91800AD24BF /* Scaling.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Scaling.h; sourceTree = "<group>"; };
+		8E5CD01B1A0BE91800AD24BF /* Transform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transform.h; sourceTree = "<group>"; };
+		8E5CD01C1A0BE91800AD24BF /* Translation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Translation.h; sourceTree = "<group>"; };
+		8E5CD01D1A0BE91800AD24BF /* Umeyama.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Umeyama.h; sourceTree = "<group>"; };
+		8E5CD01F1A0BE91800AD24BF /* BlockHouseholder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BlockHouseholder.h; sourceTree = "<group>"; };
+		8E5CD0201A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0211A0BE91800AD24BF /* Householder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Householder.h; sourceTree = "<group>"; };
+		8E5CD0221A0BE91800AD24BF /* HouseholderSequence.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HouseholderSequence.h; sourceTree = "<group>"; };
+		8E5CD0241A0BE91800AD24BF /* BasicPreconditioners.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasicPreconditioners.h; sourceTree = "<group>"; };
+		8E5CD0251A0BE91800AD24BF /* BiCGSTAB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BiCGSTAB.h; sourceTree = "<group>"; };
+		8E5CD0261A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0271A0BE91800AD24BF /* ConjugateGradient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConjugateGradient.h; sourceTree = "<group>"; };
+		8E5CD0281A0BE91800AD24BF /* IncompleteLUT.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IncompleteLUT.h; sourceTree = "<group>"; };
+		8E5CD0291A0BE91800AD24BF /* IterativeSolverBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IterativeSolverBase.h; sourceTree = "<group>"; };
+		8E5CD02B1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD02C1A0BE91800AD24BF /* Jacobi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Jacobi.h; sourceTree = "<group>"; };
+		8E5CD02F1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0301A0BE91800AD24BF /* Inverse_SSE.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Inverse_SSE.h; sourceTree = "<group>"; };
+		8E5CD0311A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0321A0BE91800AD24BF /* Determinant.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Determinant.h; sourceTree = "<group>"; };
+		8E5CD0331A0BE91800AD24BF /* FullPivLU.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FullPivLU.h; sourceTree = "<group>"; };
+		8E5CD0341A0BE91800AD24BF /* Inverse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Inverse.h; sourceTree = "<group>"; };
+		8E5CD0351A0BE91800AD24BF /* PartialPivLU.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PartialPivLU.h; sourceTree = "<group>"; };
+		8E5CD0361A0BE91800AD24BF /* PartialPivLU_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PartialPivLU_MKL.h; sourceTree = "<group>"; };
+		8E5CD0381A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0391A0BE91800AD24BF /* MetisSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MetisSupport.h; sourceTree = "<group>"; };
+		8E5CD03B1A0BE91800AD24BF /* blas.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = blas.h; sourceTree = "<group>"; };
+		8E5CD03C1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD03D1A0BE91800AD24BF /* Image.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
+		8E5CD03E1A0BE91800AD24BF /* Kernel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Kernel.h; sourceTree = "<group>"; };
+		8E5CD03F1A0BE91800AD24BF /* Solve.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Solve.h; sourceTree = "<group>"; };
+		8E5CD0401A0BE91800AD24BF /* SparseSolve.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseSolve.h; sourceTree = "<group>"; };
+		8E5CD0421A0BE91800AD24BF /* Amd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Amd.h; sourceTree = "<group>"; };
+		8E5CD0431A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0441A0BE91800AD24BF /* Eigen_Colamd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Eigen_Colamd.h; sourceTree = "<group>"; };
+		8E5CD0451A0BE91800AD24BF /* Ordering.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Ordering.h; sourceTree = "<group>"; };
+		8E5CD0471A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0481A0BE91800AD24BF /* PardisoSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PardisoSupport.h; sourceTree = "<group>"; };
+		8E5CD04A1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD04B1A0BE91800AD24BF /* PaStiXSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PaStiXSupport.h; sourceTree = "<group>"; };
+		8E5CD04D1A0BE91800AD24BF /* ArrayCwiseBinaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArrayCwiseBinaryOps.h; sourceTree = "<group>"; };
+		8E5CD04E1A0BE91800AD24BF /* ArrayCwiseUnaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArrayCwiseUnaryOps.h; sourceTree = "<group>"; };
+		8E5CD04F1A0BE91800AD24BF /* BlockMethods.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BlockMethods.h; sourceTree = "<group>"; };
+		8E5CD0501A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0511A0BE91800AD24BF /* CommonCwiseBinaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonCwiseBinaryOps.h; sourceTree = "<group>"; };
+		8E5CD0521A0BE91800AD24BF /* CommonCwiseUnaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonCwiseUnaryOps.h; sourceTree = "<group>"; };
+		8E5CD0531A0BE91800AD24BF /* MatrixCwiseBinaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixCwiseBinaryOps.h; sourceTree = "<group>"; };
+		8E5CD0541A0BE91800AD24BF /* MatrixCwiseUnaryOps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixCwiseUnaryOps.h; sourceTree = "<group>"; };
+		8E5CD0561A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0571A0BE91800AD24BF /* ColPivHouseholderQR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ColPivHouseholderQR.h; sourceTree = "<group>"; };
+		8E5CD0581A0BE91800AD24BF /* ColPivHouseholderQR_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ColPivHouseholderQR_MKL.h; sourceTree = "<group>"; };
+		8E5CD0591A0BE91800AD24BF /* FullPivHouseholderQR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FullPivHouseholderQR.h; sourceTree = "<group>"; };
+		8E5CD05A1A0BE91800AD24BF /* HouseholderQR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HouseholderQR.h; sourceTree = "<group>"; };
+		8E5CD05B1A0BE91800AD24BF /* HouseholderQR_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HouseholderQR_MKL.h; sourceTree = "<group>"; };
+		8E5CD05D1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD05E1A0BE91800AD24BF /* SimplicialCholesky.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SimplicialCholesky.h; sourceTree = "<group>"; };
+		8E5CD05F1A0BE91800AD24BF /* SimplicialCholesky_impl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SimplicialCholesky_impl.h; sourceTree = "<group>"; };
+		8E5CD0611A0BE91800AD24BF /* AmbiVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AmbiVector.h; sourceTree = "<group>"; };
+		8E5CD0621A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0631A0BE91800AD24BF /* CompressedStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CompressedStorage.h; sourceTree = "<group>"; };
+		8E5CD0641A0BE91800AD24BF /* ConservativeSparseSparseProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConservativeSparseSparseProduct.h; sourceTree = "<group>"; };
+		8E5CD0651A0BE91800AD24BF /* MappedSparseMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MappedSparseMatrix.h; sourceTree = "<group>"; };
+		8E5CD0661A0BE91800AD24BF /* SparseBlock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseBlock.h; sourceTree = "<group>"; };
+		8E5CD0671A0BE91800AD24BF /* SparseColEtree.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseColEtree.h; sourceTree = "<group>"; };
+		8E5CD0681A0BE91800AD24BF /* SparseCwiseBinaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseCwiseBinaryOp.h; sourceTree = "<group>"; };
+		8E5CD0691A0BE91800AD24BF /* SparseCwiseUnaryOp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseCwiseUnaryOp.h; sourceTree = "<group>"; };
+		8E5CD06A1A0BE91800AD24BF /* SparseDenseProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseDenseProduct.h; sourceTree = "<group>"; };
+		8E5CD06B1A0BE91800AD24BF /* SparseDiagonalProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseDiagonalProduct.h; sourceTree = "<group>"; };
+		8E5CD06C1A0BE91800AD24BF /* SparseDot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseDot.h; sourceTree = "<group>"; };
+		8E5CD06D1A0BE91800AD24BF /* SparseFuzzy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseFuzzy.h; sourceTree = "<group>"; };
+		8E5CD06E1A0BE91800AD24BF /* SparseMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseMatrix.h; sourceTree = "<group>"; };
+		8E5CD06F1A0BE91800AD24BF /* SparseMatrixBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseMatrixBase.h; sourceTree = "<group>"; };
+		8E5CD0701A0BE91800AD24BF /* SparsePermutation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparsePermutation.h; sourceTree = "<group>"; };
+		8E5CD0711A0BE91800AD24BF /* SparseProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseProduct.h; sourceTree = "<group>"; };
+		8E5CD0721A0BE91800AD24BF /* SparseRedux.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseRedux.h; sourceTree = "<group>"; };
+		8E5CD0731A0BE91800AD24BF /* SparseSelfAdjointView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseSelfAdjointView.h; sourceTree = "<group>"; };
+		8E5CD0741A0BE91800AD24BF /* SparseSparseProductWithPruning.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseSparseProductWithPruning.h; sourceTree = "<group>"; };
+		8E5CD0751A0BE91800AD24BF /* SparseTranspose.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseTranspose.h; sourceTree = "<group>"; };
+		8E5CD0761A0BE91800AD24BF /* SparseTriangularView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseTriangularView.h; sourceTree = "<group>"; };
+		8E5CD0771A0BE91800AD24BF /* SparseUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseUtil.h; sourceTree = "<group>"; };
+		8E5CD0781A0BE91800AD24BF /* SparseVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseVector.h; sourceTree = "<group>"; };
+		8E5CD0791A0BE91800AD24BF /* SparseView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseView.h; sourceTree = "<group>"; };
+		8E5CD07A1A0BE91800AD24BF /* TriangularSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TriangularSolver.h; sourceTree = "<group>"; };
+		8E5CD07C1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD07D1A0BE91800AD24BF /* SparseLU.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU.h; sourceTree = "<group>"; };
+		8E5CD07E1A0BE91800AD24BF /* SparseLU_column_bmod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_column_bmod.h; sourceTree = "<group>"; };
+		8E5CD07F1A0BE91800AD24BF /* SparseLU_column_dfs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_column_dfs.h; sourceTree = "<group>"; };
+		8E5CD0801A0BE91800AD24BF /* SparseLU_copy_to_ucol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_copy_to_ucol.h; sourceTree = "<group>"; };
+		8E5CD0811A0BE91800AD24BF /* SparseLU_gemm_kernel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_gemm_kernel.h; sourceTree = "<group>"; };
+		8E5CD0821A0BE91800AD24BF /* SparseLU_heap_relax_snode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_heap_relax_snode.h; sourceTree = "<group>"; };
+		8E5CD0831A0BE91800AD24BF /* SparseLU_kernel_bmod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_kernel_bmod.h; sourceTree = "<group>"; };
+		8E5CD0841A0BE91800AD24BF /* SparseLU_Memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_Memory.h; sourceTree = "<group>"; };
+		8E5CD0851A0BE91800AD24BF /* SparseLU_panel_bmod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_panel_bmod.h; sourceTree = "<group>"; };
+		8E5CD0861A0BE91800AD24BF /* SparseLU_panel_dfs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_panel_dfs.h; sourceTree = "<group>"; };
+		8E5CD0871A0BE91800AD24BF /* SparseLU_pivotL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_pivotL.h; sourceTree = "<group>"; };
+		8E5CD0881A0BE91800AD24BF /* SparseLU_pruneL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_pruneL.h; sourceTree = "<group>"; };
+		8E5CD0891A0BE91800AD24BF /* SparseLU_relax_snode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_relax_snode.h; sourceTree = "<group>"; };
+		8E5CD08A1A0BE91800AD24BF /* SparseLU_Structs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_Structs.h; sourceTree = "<group>"; };
+		8E5CD08B1A0BE91800AD24BF /* SparseLU_SupernodalMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_SupernodalMatrix.h; sourceTree = "<group>"; };
+		8E5CD08C1A0BE91800AD24BF /* SparseLU_Utils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLU_Utils.h; sourceTree = "<group>"; };
+		8E5CD08D1A0BE91800AD24BF /* SparseLUImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseLUImpl.h; sourceTree = "<group>"; };
+		8E5CD08F1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0901A0BE91800AD24BF /* SparseQR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SparseQR.h; sourceTree = "<group>"; };
+		8E5CD0921A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0931A0BE91800AD24BF /* SuiteSparseQRSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SuiteSparseQRSupport.h; sourceTree = "<group>"; };
+		8E5CD0951A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0961A0BE91800AD24BF /* details.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = details.h; sourceTree = "<group>"; };
+		8E5CD0971A0BE91800AD24BF /* StdDeque.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StdDeque.h; sourceTree = "<group>"; };
+		8E5CD0981A0BE91800AD24BF /* StdList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StdList.h; sourceTree = "<group>"; };
+		8E5CD0991A0BE91800AD24BF /* StdVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StdVector.h; sourceTree = "<group>"; };
+		8E5CD09B1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD09C1A0BE91800AD24BF /* SuperLUSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SuperLUSupport.h; sourceTree = "<group>"; };
+		8E5CD09E1A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD09F1A0BE91800AD24BF /* JacobiSVD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JacobiSVD.h; sourceTree = "<group>"; };
+		8E5CD0A01A0BE91800AD24BF /* JacobiSVD_MKL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JacobiSVD_MKL.h; sourceTree = "<group>"; };
+		8E5CD0A11A0BE91800AD24BF /* UpperBidiagonalization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UpperBidiagonalization.h; sourceTree = "<group>"; };
+		8E5CD0A31A0BE91800AD24BF /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		8E5CD0A41A0BE91800AD24BF /* UmfPackSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UmfPackSupport.h; sourceTree = "<group>"; };
+		8E5CD0A51A0BE91800AD24BF /* StdDeque */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = StdDeque; sourceTree = "<group>"; };
+		8E5CD0A61A0BE91800AD24BF /* StdList */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = StdList; sourceTree = "<group>"; };
+		8E5CD0A71A0BE91800AD24BF /* StdVector */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = StdVector; sourceTree = "<group>"; };
+		8E5CD0A81A0BE91800AD24BF /* SuperLUSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SuperLUSupport; sourceTree = "<group>"; };
+		8E5CD0A91A0BE91800AD24BF /* SVD */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SVD; sourceTree = "<group>"; };
+		8E5CD0AA1A0BE91800AD24BF /* UmfPackSupport */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = UmfPackSupport; sourceTree = "<group>"; };
+		8E8AAAEC18D8485100C26767 /* CaptureWithIMU.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CaptureWithIMU.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E8AAAEF18D8485100C26767 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		8E8AAAF118D8485100C26767 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		8E8AAAF318D8485100C26767 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		8E8AAAF718D8485100C26767 /* CaptureWithIMU-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CaptureWithIMU-Info.plist"; sourceTree = "<group>"; };
+		8E8AAAF918D8485100C26767 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8E8AAAFB18D8485100C26767 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		8E8AAAFD18D8485100C26767 /* CaptureWithIMU-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CaptureWithIMU-Prefix.pch"; sourceTree = "<group>"; };
+		8E8AAAFE18D8485100C26767 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		8E8AAAFF18D8485100C26767 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		8E8AAB0218D8485100C26767 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main_iPhone.storyboard; sourceTree = "<group>"; };
+		8E8AAB0518D8485100C26767 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main_iPad.storyboard; sourceTree = "<group>"; };
+		8E8AAB0718D8485100C26767 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		8E8AAB0818D8485100C26767 /* ViewController.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ViewController.mm; sourceTree = "<group>"; };
+		8E8AAB0A18D8485100C26767 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		8E8AAB1018D8485200C26767 /* CaptureWithIMUTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaptureWithIMUTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E8AAB1118D8485200C26767 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		8E8AAB1918D8485200C26767 /* CaptureWithIMUTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CaptureWithIMUTests-Info.plist"; sourceTree = "<group>"; };
+		8E8AAB1B18D8485200C26767 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8E8AAB1D18D8485200C26767 /* CaptureWithIMUTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CaptureWithIMUTests.m; sourceTree = "<group>"; };
+		8E8AAB2718D8487300C26767 /* capture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = capture.h; sourceTree = "<group>"; };
+		8E8AAB2818D8487300C26767 /* capture.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = capture.m; sourceTree = "<group>"; };
+		8E8AAB2A18D8488500C26767 /* CaptureDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CaptureDelegate.h; sourceTree = "<group>"; };
+		8E8AAB2C18D848D500C26767 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Main_iPhone.strings; sourceTree = "<group>"; };
+		8E8AAB2D18D84F3900C26767 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		8E8AAB2F18D8534800C26767 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		8E8AAB3118D8535300C26767 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
+		8E8AAB3318D8535F00C26767 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		8EC43FD118EF2037002A46F2 /* AssetsLibrary.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AssetsLibrary.framework; path = System/Library/Frameworks/AssetsLibrary.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8E8AAAE918D8485100C26767 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EC43FD218EF2037002A46F2 /* AssetsLibrary.framework in Frameworks */,
+				8E8AAB3418D8535F00C26767 /* CoreVideo.framework in Frameworks */,
+				8E8AAB3218D8535300C26767 /* CoreImage.framework in Frameworks */,
+				8E8AAB3018D8534800C26767 /* CoreMedia.framework in Frameworks */,
+				8E8AAB2E18D84F3900C26767 /* ImageIO.framework in Frameworks */,
+				8E8AAAF418D8485100C26767 /* UIKit.framework in Frameworks */,
+				8E8AAAF218D8485100C26767 /* CoreGraphics.framework in Frameworks */,
+				8E8AAAF018D8485100C26767 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E8AAB0D18D8485200C26767 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E8AAB1218D8485200C26767 /* XCTest.framework in Frameworks */,
+				8E8AAB1418D8485200C26767 /* UIKit.framework in Frameworks */,
+				8E8AAB1318D8485200C26767 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8E5CCF401A0BE91800AD24BF /* eigen3 */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF411A0BE91800AD24BF /* Eigen */,
+			);
+			path = eigen3;
+			sourceTree = "<group>";
+		};
+		8E5CCF411A0BE91800AD24BF /* Eigen */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF421A0BE91800AD24BF /* Array */,
+				8E5CCF431A0BE91800AD24BF /* Cholesky */,
+				8E5CCF441A0BE91800AD24BF /* CholmodSupport */,
+				8E5CCF451A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF461A0BE91800AD24BF /* Core */,
+				8E5CCF471A0BE91800AD24BF /* Dense */,
+				8E5CCF481A0BE91800AD24BF /* Eigen */,
+				8E5CCF491A0BE91800AD24BF /* Eigen2Support */,
+				8E5CCF4A1A0BE91800AD24BF /* Eigenvalues */,
+				8E5CCF4B1A0BE91800AD24BF /* Geometry */,
+				8E5CCF4C1A0BE91800AD24BF /* Householder */,
+				8E5CCF4D1A0BE91800AD24BF /* IterativeLinearSolvers */,
+				8E5CCF4E1A0BE91800AD24BF /* Jacobi */,
+				8E5CCF4F1A0BE91800AD24BF /* LeastSquares */,
+				8E5CCF501A0BE91800AD24BF /* LU */,
+				8E5CCF511A0BE91800AD24BF /* MetisSupport */,
+				8E5CCF521A0BE91800AD24BF /* OrderingMethods */,
+				8E5CCF531A0BE91800AD24BF /* PardisoSupport */,
+				8E5CCF541A0BE91800AD24BF /* PaStiXSupport */,
+				8E5CCF551A0BE91800AD24BF /* QR */,
+				8E5CCF561A0BE91800AD24BF /* QtAlignedMalloc */,
+				8E5CCF571A0BE91800AD24BF /* Sparse */,
+				8E5CCF581A0BE91800AD24BF /* SparseCholesky */,
+				8E5CCF591A0BE91800AD24BF /* SparseCore */,
+				8E5CCF5A1A0BE91800AD24BF /* SparseLU */,
+				8E5CCF5B1A0BE91800AD24BF /* SparseQR */,
+				8E5CCF5C1A0BE91800AD24BF /* SPQRSupport */,
+				8E5CCF5D1A0BE91800AD24BF /* src */,
+				8E5CD0A51A0BE91800AD24BF /* StdDeque */,
+				8E5CD0A61A0BE91800AD24BF /* StdList */,
+				8E5CD0A71A0BE91800AD24BF /* StdVector */,
+				8E5CD0A81A0BE91800AD24BF /* SuperLUSupport */,
+				8E5CD0A91A0BE91800AD24BF /* SVD */,
+				8E5CD0AA1A0BE91800AD24BF /* UmfPackSupport */,
+			);
+			path = Eigen;
+			sourceTree = "<group>";
+		};
+		8E5CCF5D1A0BE91800AD24BF /* src */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF5E1A0BE91800AD24BF /* Cholesky */,
+				8E5CCF631A0BE91800AD24BF /* CholmodSupport */,
+				8E5CCF661A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF671A0BE91800AD24BF /* Core */,
+				8E5CCFDD1A0BE91800AD24BF /* Eigen2Support */,
+				8E5CCFFB1A0BE91800AD24BF /* Eigenvalues */,
+				8E5CD00B1A0BE91800AD24BF /* Geometry */,
+				8E5CD01E1A0BE91800AD24BF /* Householder */,
+				8E5CD0231A0BE91800AD24BF /* IterativeLinearSolvers */,
+				8E5CD02A1A0BE91800AD24BF /* Jacobi */,
+				8E5CD02D1A0BE91800AD24BF /* LU */,
+				8E5CD0371A0BE91800AD24BF /* MetisSupport */,
+				8E5CD03A1A0BE91800AD24BF /* misc */,
+				8E5CD0411A0BE91800AD24BF /* OrderingMethods */,
+				8E5CD0461A0BE91800AD24BF /* PardisoSupport */,
+				8E5CD0491A0BE91800AD24BF /* PaStiXSupport */,
+				8E5CD04C1A0BE91800AD24BF /* plugins */,
+				8E5CD0551A0BE91800AD24BF /* QR */,
+				8E5CD05C1A0BE91800AD24BF /* SparseCholesky */,
+				8E5CD0601A0BE91800AD24BF /* SparseCore */,
+				8E5CD07B1A0BE91800AD24BF /* SparseLU */,
+				8E5CD08E1A0BE91800AD24BF /* SparseQR */,
+				8E5CD0911A0BE91800AD24BF /* SPQRSupport */,
+				8E5CD0941A0BE91800AD24BF /* StlSupport */,
+				8E5CD09A1A0BE91800AD24BF /* SuperLUSupport */,
+				8E5CD09D1A0BE91800AD24BF /* SVD */,
+				8E5CD0A21A0BE91800AD24BF /* UmfPackSupport */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		8E5CCF5E1A0BE91800AD24BF /* Cholesky */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF5F1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF601A0BE91800AD24BF /* LDLT.h */,
+				8E5CCF611A0BE91800AD24BF /* LLT.h */,
+				8E5CCF621A0BE91800AD24BF /* LLT_MKL.h */,
+			);
+			path = Cholesky;
+			sourceTree = "<group>";
+		};
+		8E5CCF631A0BE91800AD24BF /* CholmodSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF641A0BE91800AD24BF /* CholmodSupport.h */,
+				8E5CCF651A0BE91800AD24BF /* CMakeLists.txt */,
+			);
+			path = CholmodSupport;
+			sourceTree = "<group>";
+		};
+		8E5CCF671A0BE91800AD24BF /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF681A0BE91800AD24BF /* arch */,
+				8E5CCF7A1A0BE91800AD24BF /* Array.h */,
+				8E5CCF7B1A0BE91800AD24BF /* ArrayBase.h */,
+				8E5CCF7C1A0BE91800AD24BF /* ArrayWrapper.h */,
+				8E5CCF7D1A0BE91800AD24BF /* Assign.h */,
+				8E5CCF7E1A0BE91800AD24BF /* Assign_MKL.h */,
+				8E5CCF7F1A0BE91800AD24BF /* BandMatrix.h */,
+				8E5CCF801A0BE91800AD24BF /* Block.h */,
+				8E5CCF811A0BE91800AD24BF /* BooleanRedux.h */,
+				8E5CCF821A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF831A0BE91800AD24BF /* CommaInitializer.h */,
+				8E5CCF841A0BE91800AD24BF /* CoreIterators.h */,
+				8E5CCF851A0BE91800AD24BF /* CwiseBinaryOp.h */,
+				8E5CCF861A0BE91800AD24BF /* CwiseNullaryOp.h */,
+				8E5CCF871A0BE91800AD24BF /* CwiseUnaryOp.h */,
+				8E5CCF881A0BE91800AD24BF /* CwiseUnaryView.h */,
+				8E5CCF891A0BE91800AD24BF /* DenseBase.h */,
+				8E5CCF8A1A0BE91800AD24BF /* DenseCoeffsBase.h */,
+				8E5CCF8B1A0BE91800AD24BF /* DenseStorage.h */,
+				8E5CCF8C1A0BE91800AD24BF /* Diagonal.h */,
+				8E5CCF8D1A0BE91800AD24BF /* DiagonalMatrix.h */,
+				8E5CCF8E1A0BE91800AD24BF /* DiagonalProduct.h */,
+				8E5CCF8F1A0BE91800AD24BF /* Dot.h */,
+				8E5CCF901A0BE91800AD24BF /* EigenBase.h */,
+				8E5CCF911A0BE91800AD24BF /* Flagged.h */,
+				8E5CCF921A0BE91800AD24BF /* ForceAlignedAccess.h */,
+				8E5CCF931A0BE91800AD24BF /* Functors.h */,
+				8E5CCF941A0BE91800AD24BF /* Fuzzy.h */,
+				8E5CCF951A0BE91800AD24BF /* GeneralProduct.h */,
+				8E5CCF961A0BE91800AD24BF /* GenericPacketMath.h */,
+				8E5CCF971A0BE91800AD24BF /* GlobalFunctions.h */,
+				8E5CCF981A0BE91800AD24BF /* IO.h */,
+				8E5CCF991A0BE91800AD24BF /* Map.h */,
+				8E5CCF9A1A0BE91800AD24BF /* MapBase.h */,
+				8E5CCF9B1A0BE91800AD24BF /* MathFunctions.h */,
+				8E5CCF9C1A0BE91800AD24BF /* Matrix.h */,
+				8E5CCF9D1A0BE91800AD24BF /* MatrixBase.h */,
+				8E5CCF9E1A0BE91800AD24BF /* NestByValue.h */,
+				8E5CCF9F1A0BE91800AD24BF /* NoAlias.h */,
+				8E5CCFA01A0BE91800AD24BF /* NumTraits.h */,
+				8E5CCFA11A0BE91800AD24BF /* PermutationMatrix.h */,
+				8E5CCFA21A0BE91800AD24BF /* PlainObjectBase.h */,
+				8E5CCFA31A0BE91800AD24BF /* ProductBase.h */,
+				8E5CCFA41A0BE91800AD24BF /* products */,
+				8E5CCFBC1A0BE91800AD24BF /* Random.h */,
+				8E5CCFBD1A0BE91800AD24BF /* Redux.h */,
+				8E5CCFBE1A0BE91800AD24BF /* Ref.h */,
+				8E5CCFBF1A0BE91800AD24BF /* Replicate.h */,
+				8E5CCFC01A0BE91800AD24BF /* ReturnByValue.h */,
+				8E5CCFC11A0BE91800AD24BF /* Reverse.h */,
+				8E5CCFC21A0BE91800AD24BF /* Select.h */,
+				8E5CCFC31A0BE91800AD24BF /* SelfAdjointView.h */,
+				8E5CCFC41A0BE91800AD24BF /* SelfCwiseBinaryOp.h */,
+				8E5CCFC51A0BE91800AD24BF /* SolveTriangular.h */,
+				8E5CCFC61A0BE91800AD24BF /* StableNorm.h */,
+				8E5CCFC71A0BE91800AD24BF /* Stride.h */,
+				8E5CCFC81A0BE91800AD24BF /* Swap.h */,
+				8E5CCFC91A0BE91800AD24BF /* Transpose.h */,
+				8E5CCFCA1A0BE91800AD24BF /* Transpositions.h */,
+				8E5CCFCB1A0BE91800AD24BF /* TriangularMatrix.h */,
+				8E5CCFCC1A0BE91800AD24BF /* util */,
+				8E5CCFDA1A0BE91800AD24BF /* VectorBlock.h */,
+				8E5CCFDB1A0BE91800AD24BF /* VectorwiseOp.h */,
+				8E5CCFDC1A0BE91800AD24BF /* Visitor.h */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		8E5CCF681A0BE91800AD24BF /* arch */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF691A0BE91800AD24BF /* AltiVec */,
+				8E5CCF6D1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF6E1A0BE91800AD24BF /* Default */,
+				8E5CCF711A0BE91800AD24BF /* NEON */,
+				8E5CCF751A0BE91800AD24BF /* SSE */,
+			);
+			path = arch;
+			sourceTree = "<group>";
+		};
+		8E5CCF691A0BE91800AD24BF /* AltiVec */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF6A1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF6B1A0BE91800AD24BF /* Complex.h */,
+				8E5CCF6C1A0BE91800AD24BF /* PacketMath.h */,
+			);
+			path = AltiVec;
+			sourceTree = "<group>";
+		};
+		8E5CCF6E1A0BE91800AD24BF /* Default */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF6F1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF701A0BE91800AD24BF /* Settings.h */,
+			);
+			path = Default;
+			sourceTree = "<group>";
+		};
+		8E5CCF711A0BE91800AD24BF /* NEON */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF721A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF731A0BE91800AD24BF /* Complex.h */,
+				8E5CCF741A0BE91800AD24BF /* PacketMath.h */,
+			);
+			path = NEON;
+			sourceTree = "<group>";
+		};
+		8E5CCF751A0BE91800AD24BF /* SSE */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF761A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCF771A0BE91800AD24BF /* Complex.h */,
+				8E5CCF781A0BE91800AD24BF /* MathFunctions.h */,
+				8E5CCF791A0BE91800AD24BF /* PacketMath.h */,
+			);
+			path = SSE;
+			sourceTree = "<group>";
+		};
+		8E5CCFA41A0BE91800AD24BF /* products */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCFA51A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCFA61A0BE91800AD24BF /* CoeffBasedProduct.h */,
+				8E5CCFA71A0BE91800AD24BF /* GeneralBlockPanelKernel.h */,
+				8E5CCFA81A0BE91800AD24BF /* GeneralMatrixMatrix.h */,
+				8E5CCFA91A0BE91800AD24BF /* GeneralMatrixMatrix_MKL.h */,
+				8E5CCFAA1A0BE91800AD24BF /* GeneralMatrixMatrixTriangular.h */,
+				8E5CCFAB1A0BE91800AD24BF /* GeneralMatrixMatrixTriangular_MKL.h */,
+				8E5CCFAC1A0BE91800AD24BF /* GeneralMatrixVector.h */,
+				8E5CCFAD1A0BE91800AD24BF /* GeneralMatrixVector_MKL.h */,
+				8E5CCFAE1A0BE91800AD24BF /* Parallelizer.h */,
+				8E5CCFAF1A0BE91800AD24BF /* SelfadjointMatrixMatrix.h */,
+				8E5CCFB01A0BE91800AD24BF /* SelfadjointMatrixMatrix_MKL.h */,
+				8E5CCFB11A0BE91800AD24BF /* SelfadjointMatrixVector.h */,
+				8E5CCFB21A0BE91800AD24BF /* SelfadjointMatrixVector_MKL.h */,
+				8E5CCFB31A0BE91800AD24BF /* SelfadjointProduct.h */,
+				8E5CCFB41A0BE91800AD24BF /* SelfadjointRank2Update.h */,
+				8E5CCFB51A0BE91800AD24BF /* TriangularMatrixMatrix.h */,
+				8E5CCFB61A0BE91800AD24BF /* TriangularMatrixMatrix_MKL.h */,
+				8E5CCFB71A0BE91800AD24BF /* TriangularMatrixVector.h */,
+				8E5CCFB81A0BE91800AD24BF /* TriangularMatrixVector_MKL.h */,
+				8E5CCFB91A0BE91800AD24BF /* TriangularSolverMatrix.h */,
+				8E5CCFBA1A0BE91800AD24BF /* TriangularSolverMatrix_MKL.h */,
+				8E5CCFBB1A0BE91800AD24BF /* TriangularSolverVector.h */,
+			);
+			path = products;
+			sourceTree = "<group>";
+		};
+		8E5CCFCC1A0BE91800AD24BF /* util */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCFCD1A0BE91800AD24BF /* BlasUtil.h */,
+				8E5CCFCE1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCFCF1A0BE91800AD24BF /* Constants.h */,
+				8E5CCFD01A0BE91800AD24BF /* DisableStupidWarnings.h */,
+				8E5CCFD11A0BE91800AD24BF /* ForwardDeclarations.h */,
+				8E5CCFD21A0BE91800AD24BF /* Macros.h */,
+				8E5CCFD31A0BE91800AD24BF /* Memory.h */,
+				8E5CCFD41A0BE91800AD24BF /* Meta.h */,
+				8E5CCFD51A0BE91800AD24BF /* MKL_support.h */,
+				8E5CCFD61A0BE91800AD24BF /* NonMPL2.h */,
+				8E5CCFD71A0BE91800AD24BF /* ReenableStupidWarnings.h */,
+				8E5CCFD81A0BE91800AD24BF /* StaticAssert.h */,
+				8E5CCFD91A0BE91800AD24BF /* XprHelper.h */,
+			);
+			path = util;
+			sourceTree = "<group>";
+		};
+		8E5CCFDD1A0BE91800AD24BF /* Eigen2Support */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCFDE1A0BE91800AD24BF /* Block.h */,
+				8E5CCFDF1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCFE01A0BE91800AD24BF /* Cwise.h */,
+				8E5CCFE11A0BE91800AD24BF /* CwiseOperators.h */,
+				8E5CCFE21A0BE91800AD24BF /* Geometry */,
+				8E5CCFEF1A0BE91800AD24BF /* Lazy.h */,
+				8E5CCFF01A0BE91800AD24BF /* LeastSquares.h */,
+				8E5CCFF11A0BE91800AD24BF /* LU.h */,
+				8E5CCFF21A0BE91800AD24BF /* Macros.h */,
+				8E5CCFF31A0BE91800AD24BF /* MathFunctions.h */,
+				8E5CCFF41A0BE91800AD24BF /* Memory.h */,
+				8E5CCFF51A0BE91800AD24BF /* Meta.h */,
+				8E5CCFF61A0BE91800AD24BF /* Minor.h */,
+				8E5CCFF71A0BE91800AD24BF /* QR.h */,
+				8E5CCFF81A0BE91800AD24BF /* SVD.h */,
+				8E5CCFF91A0BE91800AD24BF /* TriangularSolver.h */,
+				8E5CCFFA1A0BE91800AD24BF /* VectorBlock.h */,
+			);
+			path = Eigen2Support;
+			sourceTree = "<group>";
+		};
+		8E5CCFE21A0BE91800AD24BF /* Geometry */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCFE31A0BE91800AD24BF /* AlignedBox.h */,
+				8E5CCFE41A0BE91800AD24BF /* All.h */,
+				8E5CCFE51A0BE91800AD24BF /* AngleAxis.h */,
+				8E5CCFE61A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCFE71A0BE91800AD24BF /* Hyperplane.h */,
+				8E5CCFE81A0BE91800AD24BF /* ParametrizedLine.h */,
+				8E5CCFE91A0BE91800AD24BF /* Quaternion.h */,
+				8E5CCFEA1A0BE91800AD24BF /* Rotation2D.h */,
+				8E5CCFEB1A0BE91800AD24BF /* RotationBase.h */,
+				8E5CCFEC1A0BE91800AD24BF /* Scaling.h */,
+				8E5CCFED1A0BE91800AD24BF /* Transform.h */,
+				8E5CCFEE1A0BE91800AD24BF /* Translation.h */,
+			);
+			path = Geometry;
+			sourceTree = "<group>";
+		};
+		8E5CCFFB1A0BE91800AD24BF /* Eigenvalues */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCFFC1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CCFFD1A0BE91800AD24BF /* ComplexEigenSolver.h */,
+				8E5CCFFE1A0BE91800AD24BF /* ComplexSchur.h */,
+				8E5CCFFF1A0BE91800AD24BF /* ComplexSchur_MKL.h */,
+				8E5CD0001A0BE91800AD24BF /* EigenSolver.h */,
+				8E5CD0011A0BE91800AD24BF /* GeneralizedEigenSolver.h */,
+				8E5CD0021A0BE91800AD24BF /* GeneralizedSelfAdjointEigenSolver.h */,
+				8E5CD0031A0BE91800AD24BF /* HessenbergDecomposition.h */,
+				8E5CD0041A0BE91800AD24BF /* MatrixBaseEigenvalues.h */,
+				8E5CD0051A0BE91800AD24BF /* RealQZ.h */,
+				8E5CD0061A0BE91800AD24BF /* RealSchur.h */,
+				8E5CD0071A0BE91800AD24BF /* RealSchur_MKL.h */,
+				8E5CD0081A0BE91800AD24BF /* SelfAdjointEigenSolver.h */,
+				8E5CD0091A0BE91800AD24BF /* SelfAdjointEigenSolver_MKL.h */,
+				8E5CD00A1A0BE91800AD24BF /* Tridiagonalization.h */,
+			);
+			path = Eigenvalues;
+			sourceTree = "<group>";
+		};
+		8E5CD00B1A0BE91800AD24BF /* Geometry */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD00C1A0BE91800AD24BF /* AlignedBox.h */,
+				8E5CD00D1A0BE91800AD24BF /* AngleAxis.h */,
+				8E5CD00E1A0BE91800AD24BF /* arch */,
+				8E5CD0111A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0121A0BE91800AD24BF /* EulerAngles.h */,
+				8E5CD0131A0BE91800AD24BF /* Homogeneous.h */,
+				8E5CD0141A0BE91800AD24BF /* Hyperplane.h */,
+				8E5CD0151A0BE91800AD24BF /* OrthoMethods.h */,
+				8E5CD0161A0BE91800AD24BF /* ParametrizedLine.h */,
+				8E5CD0171A0BE91800AD24BF /* Quaternion.h */,
+				8E5CD0181A0BE91800AD24BF /* Rotation2D.h */,
+				8E5CD0191A0BE91800AD24BF /* RotationBase.h */,
+				8E5CD01A1A0BE91800AD24BF /* Scaling.h */,
+				8E5CD01B1A0BE91800AD24BF /* Transform.h */,
+				8E5CD01C1A0BE91800AD24BF /* Translation.h */,
+				8E5CD01D1A0BE91800AD24BF /* Umeyama.h */,
+			);
+			path = Geometry;
+			sourceTree = "<group>";
+		};
+		8E5CD00E1A0BE91800AD24BF /* arch */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD00F1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0101A0BE91800AD24BF /* Geometry_SSE.h */,
+			);
+			path = arch;
+			sourceTree = "<group>";
+		};
+		8E5CD01E1A0BE91800AD24BF /* Householder */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD01F1A0BE91800AD24BF /* BlockHouseholder.h */,
+				8E5CD0201A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0211A0BE91800AD24BF /* Householder.h */,
+				8E5CD0221A0BE91800AD24BF /* HouseholderSequence.h */,
+			);
+			path = Householder;
+			sourceTree = "<group>";
+		};
+		8E5CD0231A0BE91800AD24BF /* IterativeLinearSolvers */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0241A0BE91800AD24BF /* BasicPreconditioners.h */,
+				8E5CD0251A0BE91800AD24BF /* BiCGSTAB.h */,
+				8E5CD0261A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0271A0BE91800AD24BF /* ConjugateGradient.h */,
+				8E5CD0281A0BE91800AD24BF /* IncompleteLUT.h */,
+				8E5CD0291A0BE91800AD24BF /* IterativeSolverBase.h */,
+			);
+			path = IterativeLinearSolvers;
+			sourceTree = "<group>";
+		};
+		8E5CD02A1A0BE91800AD24BF /* Jacobi */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD02B1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD02C1A0BE91800AD24BF /* Jacobi.h */,
+			);
+			path = Jacobi;
+			sourceTree = "<group>";
+		};
+		8E5CD02D1A0BE91800AD24BF /* LU */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD02E1A0BE91800AD24BF /* arch */,
+				8E5CD0311A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0321A0BE91800AD24BF /* Determinant.h */,
+				8E5CD0331A0BE91800AD24BF /* FullPivLU.h */,
+				8E5CD0341A0BE91800AD24BF /* Inverse.h */,
+				8E5CD0351A0BE91800AD24BF /* PartialPivLU.h */,
+				8E5CD0361A0BE91800AD24BF /* PartialPivLU_MKL.h */,
+			);
+			path = LU;
+			sourceTree = "<group>";
+		};
+		8E5CD02E1A0BE91800AD24BF /* arch */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD02F1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0301A0BE91800AD24BF /* Inverse_SSE.h */,
+			);
+			path = arch;
+			sourceTree = "<group>";
+		};
+		8E5CD0371A0BE91800AD24BF /* MetisSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0381A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0391A0BE91800AD24BF /* MetisSupport.h */,
+			);
+			path = MetisSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD03A1A0BE91800AD24BF /* misc */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD03B1A0BE91800AD24BF /* blas.h */,
+				8E5CD03C1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD03D1A0BE91800AD24BF /* Image.h */,
+				8E5CD03E1A0BE91800AD24BF /* Kernel.h */,
+				8E5CD03F1A0BE91800AD24BF /* Solve.h */,
+				8E5CD0401A0BE91800AD24BF /* SparseSolve.h */,
+			);
+			path = misc;
+			sourceTree = "<group>";
+		};
+		8E5CD0411A0BE91800AD24BF /* OrderingMethods */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0421A0BE91800AD24BF /* Amd.h */,
+				8E5CD0431A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0441A0BE91800AD24BF /* Eigen_Colamd.h */,
+				8E5CD0451A0BE91800AD24BF /* Ordering.h */,
+			);
+			path = OrderingMethods;
+			sourceTree = "<group>";
+		};
+		8E5CD0461A0BE91800AD24BF /* PardisoSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0471A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0481A0BE91800AD24BF /* PardisoSupport.h */,
+			);
+			path = PardisoSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD0491A0BE91800AD24BF /* PaStiXSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD04A1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD04B1A0BE91800AD24BF /* PaStiXSupport.h */,
+			);
+			path = PaStiXSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD04C1A0BE91800AD24BF /* plugins */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD04D1A0BE91800AD24BF /* ArrayCwiseBinaryOps.h */,
+				8E5CD04E1A0BE91800AD24BF /* ArrayCwiseUnaryOps.h */,
+				8E5CD04F1A0BE91800AD24BF /* BlockMethods.h */,
+				8E5CD0501A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0511A0BE91800AD24BF /* CommonCwiseBinaryOps.h */,
+				8E5CD0521A0BE91800AD24BF /* CommonCwiseUnaryOps.h */,
+				8E5CD0531A0BE91800AD24BF /* MatrixCwiseBinaryOps.h */,
+				8E5CD0541A0BE91800AD24BF /* MatrixCwiseUnaryOps.h */,
+			);
+			path = plugins;
+			sourceTree = "<group>";
+		};
+		8E5CD0551A0BE91800AD24BF /* QR */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0561A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0571A0BE91800AD24BF /* ColPivHouseholderQR.h */,
+				8E5CD0581A0BE91800AD24BF /* ColPivHouseholderQR_MKL.h */,
+				8E5CD0591A0BE91800AD24BF /* FullPivHouseholderQR.h */,
+				8E5CD05A1A0BE91800AD24BF /* HouseholderQR.h */,
+				8E5CD05B1A0BE91800AD24BF /* HouseholderQR_MKL.h */,
+			);
+			path = QR;
+			sourceTree = "<group>";
+		};
+		8E5CD05C1A0BE91800AD24BF /* SparseCholesky */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD05D1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD05E1A0BE91800AD24BF /* SimplicialCholesky.h */,
+				8E5CD05F1A0BE91800AD24BF /* SimplicialCholesky_impl.h */,
+			);
+			path = SparseCholesky;
+			sourceTree = "<group>";
+		};
+		8E5CD0601A0BE91800AD24BF /* SparseCore */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0611A0BE91800AD24BF /* AmbiVector.h */,
+				8E5CD0621A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0631A0BE91800AD24BF /* CompressedStorage.h */,
+				8E5CD0641A0BE91800AD24BF /* ConservativeSparseSparseProduct.h */,
+				8E5CD0651A0BE91800AD24BF /* MappedSparseMatrix.h */,
+				8E5CD0661A0BE91800AD24BF /* SparseBlock.h */,
+				8E5CD0671A0BE91800AD24BF /* SparseColEtree.h */,
+				8E5CD0681A0BE91800AD24BF /* SparseCwiseBinaryOp.h */,
+				8E5CD0691A0BE91800AD24BF /* SparseCwiseUnaryOp.h */,
+				8E5CD06A1A0BE91800AD24BF /* SparseDenseProduct.h */,
+				8E5CD06B1A0BE91800AD24BF /* SparseDiagonalProduct.h */,
+				8E5CD06C1A0BE91800AD24BF /* SparseDot.h */,
+				8E5CD06D1A0BE91800AD24BF /* SparseFuzzy.h */,
+				8E5CD06E1A0BE91800AD24BF /* SparseMatrix.h */,
+				8E5CD06F1A0BE91800AD24BF /* SparseMatrixBase.h */,
+				8E5CD0701A0BE91800AD24BF /* SparsePermutation.h */,
+				8E5CD0711A0BE91800AD24BF /* SparseProduct.h */,
+				8E5CD0721A0BE91800AD24BF /* SparseRedux.h */,
+				8E5CD0731A0BE91800AD24BF /* SparseSelfAdjointView.h */,
+				8E5CD0741A0BE91800AD24BF /* SparseSparseProductWithPruning.h */,
+				8E5CD0751A0BE91800AD24BF /* SparseTranspose.h */,
+				8E5CD0761A0BE91800AD24BF /* SparseTriangularView.h */,
+				8E5CD0771A0BE91800AD24BF /* SparseUtil.h */,
+				8E5CD0781A0BE91800AD24BF /* SparseVector.h */,
+				8E5CD0791A0BE91800AD24BF /* SparseView.h */,
+				8E5CD07A1A0BE91800AD24BF /* TriangularSolver.h */,
+			);
+			path = SparseCore;
+			sourceTree = "<group>";
+		};
+		8E5CD07B1A0BE91800AD24BF /* SparseLU */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD07C1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD07D1A0BE91800AD24BF /* SparseLU.h */,
+				8E5CD07E1A0BE91800AD24BF /* SparseLU_column_bmod.h */,
+				8E5CD07F1A0BE91800AD24BF /* SparseLU_column_dfs.h */,
+				8E5CD0801A0BE91800AD24BF /* SparseLU_copy_to_ucol.h */,
+				8E5CD0811A0BE91800AD24BF /* SparseLU_gemm_kernel.h */,
+				8E5CD0821A0BE91800AD24BF /* SparseLU_heap_relax_snode.h */,
+				8E5CD0831A0BE91800AD24BF /* SparseLU_kernel_bmod.h */,
+				8E5CD0841A0BE91800AD24BF /* SparseLU_Memory.h */,
+				8E5CD0851A0BE91800AD24BF /* SparseLU_panel_bmod.h */,
+				8E5CD0861A0BE91800AD24BF /* SparseLU_panel_dfs.h */,
+				8E5CD0871A0BE91800AD24BF /* SparseLU_pivotL.h */,
+				8E5CD0881A0BE91800AD24BF /* SparseLU_pruneL.h */,
+				8E5CD0891A0BE91800AD24BF /* SparseLU_relax_snode.h */,
+				8E5CD08A1A0BE91800AD24BF /* SparseLU_Structs.h */,
+				8E5CD08B1A0BE91800AD24BF /* SparseLU_SupernodalMatrix.h */,
+				8E5CD08C1A0BE91800AD24BF /* SparseLU_Utils.h */,
+				8E5CD08D1A0BE91800AD24BF /* SparseLUImpl.h */,
+			);
+			path = SparseLU;
+			sourceTree = "<group>";
+		};
+		8E5CD08E1A0BE91800AD24BF /* SparseQR */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD08F1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0901A0BE91800AD24BF /* SparseQR.h */,
+			);
+			path = SparseQR;
+			sourceTree = "<group>";
+		};
+		8E5CD0911A0BE91800AD24BF /* SPQRSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0921A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0931A0BE91800AD24BF /* SuiteSparseQRSupport.h */,
+			);
+			path = SPQRSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD0941A0BE91800AD24BF /* StlSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0951A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0961A0BE91800AD24BF /* details.h */,
+				8E5CD0971A0BE91800AD24BF /* StdDeque.h */,
+				8E5CD0981A0BE91800AD24BF /* StdList.h */,
+				8E5CD0991A0BE91800AD24BF /* StdVector.h */,
+			);
+			path = StlSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD09A1A0BE91800AD24BF /* SuperLUSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD09B1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD09C1A0BE91800AD24BF /* SuperLUSupport.h */,
+			);
+			path = SuperLUSupport;
+			sourceTree = "<group>";
+		};
+		8E5CD09D1A0BE91800AD24BF /* SVD */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD09E1A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD09F1A0BE91800AD24BF /* JacobiSVD.h */,
+				8E5CD0A01A0BE91800AD24BF /* JacobiSVD_MKL.h */,
+				8E5CD0A11A0BE91800AD24BF /* UpperBidiagonalization.h */,
+			);
+			path = SVD;
+			sourceTree = "<group>";
+		};
+		8E5CD0A21A0BE91800AD24BF /* UmfPackSupport */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CD0A31A0BE91800AD24BF /* CMakeLists.txt */,
+				8E5CD0A41A0BE91800AD24BF /* UmfPackSupport.h */,
+			);
+			path = UmfPackSupport;
+			sourceTree = "<group>";
+		};
+		8E8AAAE318D8485100C26767 = {
+			isa = PBXGroup;
+			children = (
+				8E8AAAF518D8485100C26767 /* CaptureWithIMU */,
+				8E8AAB1718D8485200C26767 /* CaptureWithIMUTests */,
+				8E8AAAEE18D8485100C26767 /* Frameworks */,
+				8E8AAAED18D8485100C26767 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8E8AAAED18D8485100C26767 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8E8AAAEC18D8485100C26767 /* CaptureWithIMU.app */,
+				8E8AAB1018D8485200C26767 /* CaptureWithIMUTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8E8AAAEE18D8485100C26767 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8EC43FD118EF2037002A46F2 /* AssetsLibrary.framework */,
+				8E8AAB3318D8535F00C26767 /* CoreVideo.framework */,
+				8E8AAB3118D8535300C26767 /* CoreImage.framework */,
+				8E8AAB2F18D8534800C26767 /* CoreMedia.framework */,
+				8E8AAB2D18D84F3900C26767 /* ImageIO.framework */,
+				8E8AAAEF18D8485100C26767 /* Foundation.framework */,
+				8E8AAAF118D8485100C26767 /* CoreGraphics.framework */,
+				8E8AAAF318D8485100C26767 /* UIKit.framework */,
+				8E8AAB1118D8485200C26767 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8E8AAAF518D8485100C26767 /* CaptureWithIMU */ = {
+			isa = PBXGroup;
+			children = (
+				8E5CCF401A0BE91800AD24BF /* eigen3 */,
+				8E8AAB2718D8487300C26767 /* capture.h */,
+				8E8AAB2818D8487300C26767 /* capture.m */,
+				8E8AAB2A18D8488500C26767 /* CaptureDelegate.h */,
+				8E8AAAFE18D8485100C26767 /* AppDelegate.h */,
+				8E8AAAFF18D8485100C26767 /* AppDelegate.m */,
+				8E8AAB0118D8485100C26767 /* Main_iPhone.storyboard */,
+				8E8AAB0418D8485100C26767 /* Main_iPad.storyboard */,
+				8E8AAB0718D8485100C26767 /* ViewController.h */,
+				8E8AAB0818D8485100C26767 /* ViewController.mm */,
+				8E8AAB0A18D8485100C26767 /* Images.xcassets */,
+				8E8AAAF618D8485100C26767 /* Supporting Files */,
+				8E0E13BD18F2F9590063DD2C /* MotionManager.h */,
+				8E0E13BE18F2F9590063DD2C /* MotionManager.m */,
+			);
+			path = CaptureWithIMU;
+			sourceTree = "<group>";
+		};
+		8E8AAAF618D8485100C26767 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				8E8AAAF718D8485100C26767 /* CaptureWithIMU-Info.plist */,
+				8E8AAAF818D8485100C26767 /* InfoPlist.strings */,
+				8E8AAAFB18D8485100C26767 /* main.m */,
+				8E8AAAFD18D8485100C26767 /* CaptureWithIMU-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		8E8AAB1718D8485200C26767 /* CaptureWithIMUTests */ = {
+			isa = PBXGroup;
+			children = (
+				8E8AAB1D18D8485200C26767 /* CaptureWithIMUTests.m */,
+				8E8AAB1818D8485200C26767 /* Supporting Files */,
+			);
+			path = CaptureWithIMUTests;
+			sourceTree = "<group>";
+		};
+		8E8AAB1818D8485200C26767 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				8E8AAB1918D8485200C26767 /* CaptureWithIMUTests-Info.plist */,
+				8E8AAB1A18D8485200C26767 /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8E8AAAEB18D8485100C26767 /* CaptureWithIMU */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E8AAB2118D8485200C26767 /* Build configuration list for PBXNativeTarget "CaptureWithIMU" */;
+			buildPhases = (
+				8E8AAAE818D8485100C26767 /* Sources */,
+				8E8AAAE918D8485100C26767 /* Frameworks */,
+				8E8AAAEA18D8485100C26767 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CaptureWithIMU;
+			productName = CaptureWithIMU;
+			productReference = 8E8AAAEC18D8485100C26767 /* CaptureWithIMU.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8E8AAB0F18D8485200C26767 /* CaptureWithIMUTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E8AAB2418D8485200C26767 /* Build configuration list for PBXNativeTarget "CaptureWithIMUTests" */;
+			buildPhases = (
+				8E8AAB0C18D8485200C26767 /* Sources */,
+				8E8AAB0D18D8485200C26767 /* Frameworks */,
+				8E8AAB0E18D8485200C26767 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8E8AAB1618D8485200C26767 /* PBXTargetDependency */,
+			);
+			name = CaptureWithIMUTests;
+			productName = CaptureWithIMUTests;
+			productReference = 8E8AAB1018D8485200C26767 /* CaptureWithIMUTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8E8AAAE418D8485100C26767 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0500;
+				ORGANIZATIONNAME = telequid;
+				TargetAttributes = {
+					8E8AAAEB18D8485100C26767 = {
+						DevelopmentTeam = LVXYFBASLU;
+					};
+					8E8AAB0F18D8485200C26767 = {
+						TestTargetID = 8E8AAAEB18D8485100C26767;
+					};
+				};
+			};
+			buildConfigurationList = 8E8AAAE718D8485100C26767 /* Build configuration list for PBXProject "CaptureWithIMU" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8E8AAAE318D8485100C26767;
+			productRefGroup = 8E8AAAED18D8485100C26767 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8E8AAAEB18D8485100C26767 /* CaptureWithIMU */,
+				8E8AAB0F18D8485200C26767 /* CaptureWithIMUTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8E8AAAEA18D8485100C26767 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E5CD0EB1A0BE91800AD24BF /* StdDeque in Resources */,
+				8E5CD0C01A0BE91800AD24BF /* Sparse in Resources */,
+				8E5CD0B91A0BE91800AD24BF /* LU in Resources */,
+				8E5CD0E41A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0BF1A0BE91800AD24BF /* QtAlignedMalloc in Resources */,
+				8E5CD0B11A0BE91800AD24BF /* Eigen in Resources */,
+				8E5CD0DE1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0CE1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C91A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E8AAB0618D8485100C26767 /* Main_iPad.storyboard in Resources */,
+				8E5CD0C71A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0CF1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0BC1A0BE91800AD24BF /* PardisoSupport in Resources */,
+				8E5CD0CA1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D11A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0DA1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D41A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0AD1A0BE91800AD24BF /* CholmodSupport in Resources */,
+				8E5CD0CB1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C11A0BE91800AD24BF /* SparseCholesky in Resources */,
+				8E5CD0CC1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0DB1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D21A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0B81A0BE91800AD24BF /* LeastSquares in Resources */,
+				8E8AAB0B18D8485100C26767 /* Images.xcassets in Resources */,
+				8E5CD0B21A0BE91800AD24BF /* Eigen2Support in Resources */,
+				8E5CD0BA1A0BE91800AD24BF /* MetisSupport in Resources */,
+				8E5CD0C61A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0BE1A0BE91800AD24BF /* QR in Resources */,
+				8E5CD0D81A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E8AAB0318D8485100C26767 /* Main_iPhone.storyboard in Resources */,
+				8E5CD0BD1A0BE91800AD24BF /* PaStiXSupport in Resources */,
+				8E5CD0E01A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C41A0BE91800AD24BF /* SparseQR in Resources */,
+				8E5CD0D51A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C81A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C31A0BE91800AD24BF /* SparseLU in Resources */,
+				8E5CD0BB1A0BE91800AD24BF /* OrderingMethods in Resources */,
+				8E5CD0AE1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0E81A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D71A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C21A0BE91800AD24BF /* SparseCore in Resources */,
+				8E5CD0EC1A0BE91800AD24BF /* StdList in Resources */,
+				8E5CD0D91A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0AF1A0BE91800AD24BF /* Core in Resources */,
+				8E5CD0E11A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0B71A0BE91800AD24BF /* Jacobi in Resources */,
+				8E5CD0ED1A0BE91800AD24BF /* StdVector in Resources */,
+				8E5CD0E61A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0B41A0BE91800AD24BF /* Geometry in Resources */,
+				8E5CD0F01A0BE91800AD24BF /* UmfPackSupport in Resources */,
+				8E5CD0EF1A0BE91800AD24BF /* SVD in Resources */,
+				8E5CD0E21A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D01A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0C51A0BE91800AD24BF /* SPQRSupport in Resources */,
+				8E5CD0B01A0BE91800AD24BF /* Dense in Resources */,
+				8E5CD0DC1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0EA1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E8AAAFA18D8485100C26767 /* InfoPlist.strings in Resources */,
+				8E5CD0AC1A0BE91800AD24BF /* Cholesky in Resources */,
+				8E5CD0B61A0BE91800AD24BF /* IterativeLinearSolvers in Resources */,
+				8E5CD0EE1A0BE91800AD24BF /* SuperLUSupport in Resources */,
+				8E5CD0E91A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0E51A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0AB1A0BE91800AD24BF /* Array in Resources */,
+				8E5CD0E31A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0DF1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0DD1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0B51A0BE91800AD24BF /* Householder in Resources */,
+				8E5CD0D61A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0B31A0BE91800AD24BF /* Eigenvalues in Resources */,
+				8E5CD0CD1A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0D31A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+				8E5CD0E71A0BE91800AD24BF /* CMakeLists.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E8AAB0E18D8485200C26767 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E8AAB1C18D8485200C26767 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8E8AAAE818D8485100C26767 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E0E13BF18F2F9590063DD2C /* MotionManager.m in Sources */,
+				8E8AAB2918D8487300C26767 /* capture.m in Sources */,
+				8E8AAB0918D8485100C26767 /* ViewController.mm in Sources */,
+				8E8AAB0018D8485100C26767 /* AppDelegate.m in Sources */,
+				8E8AAAFC18D8485100C26767 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E8AAB0C18D8485200C26767 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E8AAB1E18D8485200C26767 /* CaptureWithIMUTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8E8AAB1618D8485200C26767 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8E8AAAEB18D8485100C26767 /* CaptureWithIMU */;
+			targetProxy = 8E8AAB1518D8485200C26767 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		8E8AAAF818D8485100C26767 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8E8AAAF918D8485100C26767 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		8E8AAB0118D8485100C26767 /* Main_iPhone.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8E8AAB0218D8485100C26767 /* Base */,
+				8E8AAB2C18D848D500C26767 /* en */,
+			);
+			name = Main_iPhone.storyboard;
+			sourceTree = "<group>";
+		};
+		8E8AAB0418D8485100C26767 /* Main_iPad.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8E8AAB0518D8485100C26767 /* Base */,
+			);
+			name = Main_iPad.storyboard;
+			sourceTree = "<group>";
+		};
+		8E8AAB1A18D8485200C26767 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8E8AAB1B18D8485200C26767 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		8E8AAB1F18D8485200C26767 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_INCLUDING_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "8F88116D-A462-4470-830A-EABF00123C43";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8E8AAB2018D8485200C26767 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_INCLUDING_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				PROVISIONING_PROFILE = "8F88116D-A462-4470-830A-EABF00123C43";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8E8AAB2218D8485200C26767 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					armv7s,
+					armv7,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "CaptureWithIMU/CaptureWithIMU-Prefix.pch";
+				INFOPLIST_FILE = "CaptureWithIMU/CaptureWithIMU-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+				VALID_ARCHS = "armv7 armv7s";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		8E8AAB2318D8485200C26767 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					armv7s,
+					armv7,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "CaptureWithIMU/CaptureWithIMU-Prefix.pch";
+				INFOPLIST_FILE = "CaptureWithIMU/CaptureWithIMU-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+				VALID_ARCHS = "armv7 armv7s";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		8E8AAB2518D8485200C26767 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_INCLUDING_64_BIT)";
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/CaptureWithIMU.app/CaptureWithIMU";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SDKROOT)/Developer/Library/Frameworks",
+					"$(inherited)",
+					"$(DEVELOPER_FRAMEWORKS_DIR)",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "CaptureWithIMU/CaptureWithIMU-Prefix.pch";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = "CaptureWithIMUTests/CaptureWithIMUTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Debug;
+		};
+		8E8AAB2618D8485200C26767 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_INCLUDING_64_BIT)";
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/CaptureWithIMU.app/CaptureWithIMU";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SDKROOT)/Developer/Library/Frameworks",
+					"$(inherited)",
+					"$(DEVELOPER_FRAMEWORKS_DIR)",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "CaptureWithIMU/CaptureWithIMU-Prefix.pch";
+				INFOPLIST_FILE = "CaptureWithIMUTests/CaptureWithIMUTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8E8AAAE718D8485100C26767 /* Build configuration list for PBXProject "CaptureWithIMU" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E8AAB1F18D8485200C26767 /* Debug */,
+				8E8AAB2018D8485200C26767 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E8AAB2118D8485200C26767 /* Build configuration list for PBXNativeTarget "CaptureWithIMU" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E8AAB2218D8485200C26767 /* Debug */,
+				8E8AAB2318D8485200C26767 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E8AAB2418D8485200C26767 /* Build configuration list for PBXNativeTarget "CaptureWithIMUTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E8AAB2518D8485200C26767 /* Debug */,
+				8E8AAB2618D8485200C26767 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8E8AAAE418D8485100C26767 /* Project object */;
+}

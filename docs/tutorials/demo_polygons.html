@@ -1,0 +1,341 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Demo computing and displaying the uncertainty regions</title><meta name="generator" content="MATLAB 8.0"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2015-03-27"><meta name="DC.source" content="demo_polygons.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, tt, code { font-size:12px; }
+pre { margin:0px 0px 20px; }
+pre.error { color:red; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Demo computing and displaying the uncertainty regions</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Loading</a></li><li><a href="#3">Compute the uncertainty regions</a></li><li><a href="#4">Plots in the image space</a></li><li><a href="#5">Plot in the Gaussian sphere</a></li></ul></div><h2>Loading<a name="1"></a></h2><p>Take account of all folders and subfolders of code</p><pre class="codeinput">init;
+
+<span class="comment">% Load the image and the data associated to the files img_1344.*</span>
+d=DatasetLoaderToulouse();
+imgData = d.getImageDataAtImageName(<span class="string">'img_1344'</span>);
+
+<span class="comment">% Load the polygons of the uncertainty regions</span>
+polys = imgData.polys;
+<span class="comment">% Merge the polygons</span>
+mergedPolys = {[],[],[]};
+<span class="keyword">for</span> i=1:3
+    mergedPolys{i} = mergePolygons(polys{i});
+<span class="keyword">end</span>
+</pre><p>The variable <tt>mergedPolys</tt> is an cell with the three polygons of the uncertainty regions associated to the three vanishing points. However, theses polygons may be cut by the line at infinity reprented in homoneous coordinate as <tt>[0 ; 0 ; 1]</tt>. On a 2D projection on the image plane, these polygons would lie on the top and the bottom of the image and would join at infinity. It can be convenient to have the polygons cut by the line at infinity, ie a set of polygons, for example for 2D projection on the image plane. The variable <tt>polys</tt> provide three sets of polygons (sepatated by the ilne at infinity). Each set of polygons can be merged to get the polygons from <tt>mergedPolys</tt>.</p><h2>Compute the uncertainty regions<a name="3"></a></h2><p>Compute the intersections of the double wedges generated from the three classes of segments. We use an uncertainty of 4 pixels.</p><pre class="codeinput">polyEstimator = PolyEstimator();
+[polys, mergedPolys, maxNoise] = polyEstimator.compute_polys(imgData, 4);
+
+color = [<span class="string">'r'</span>, <span class="string">'g'</span>, <span class="string">'b'</span>];
+width = size(imgData.img, 2);
+height = size(imgData.img, 1);
+
+<span class="comment">% Compute the zenith and the horizon from the IMU data</span>
+zenith  = imgData.K * imgData.R_imu * [0 ; 0 ; -1];
+zenith  = zenith / zenith(3);
+horizon = imgData.Kinv' * imgData.R_imu * [0 ; 0 ; -1];
+</pre><h2>Plots in the image space<a name="4"></a></h2><pre class="codeinput"><span class="comment">% Store the axes of the 4 subplots in order to simulateneouly draw in the 4 subplots</span>
+figure(<span class="string">'position'</span>, [0, 0, 900, 600]);
+axes = [];
+<span class="keyword">for</span> i=1:4
+    axes(i) = subplot(2, 2, i);
+<span class="keyword">end</span>
+
+<span class="comment">% "Hold on" on the 4 subplots</span>
+mhold(axes, <span class="string">'on'</span>);
+<span class="comment">% Display the image in the 4 subplots</span>
+mimagesc(axes, imgData.img);
+
+<span class="comment">% Draw the polygons</span>
+polygonsLines = [];
+<span class="keyword">for</span> i=1:3
+    <span class="keyword">if</span> length(polys{i}) &lt; 1
+        <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+    <span class="comment">% Compute the best axis</span>
+    polyAxis = bestPolygonsAxis([Inf -Inf Inf -Inf], polys{i});
+    dx = polyAxis(2) - polyAxis(1);
+    dy = polyAxis(4) - polyAxis(3);
+    polyAxis(1) = polyAxis(1) - dx/5;
+    polyAxis(2) = polyAxis(2) + dx/5;
+    polyAxis(3) = polyAxis(3) - dy/5;
+    polyAxis(4) = polyAxis(4) + dy/5;
+    axis(axes(i+1), polyAxis);
+    <span class="comment">% Concatenate the line segments of the polygons in the same polygonsLines matrix</span>
+    <span class="keyword">for</span> iPoly=1:size(polys{i},2)
+        poly = infinitePolygonAxisFit(polys{i}{iPoly}, polyAxis);
+        poly = poly([1:end,1],:); <span class="comment">% Repeat last vertex</span>
+        polygonsLines = [polygonsLines poly(:,1:2)' [NaN ; NaN]];
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+mline(axes, <span class="string">'XData'</span>, polygonsLines(1,:), <span class="string">'YData'</span>,polygonsLines(2,:), <span class="string">'color'</span>, <span class="string">'y'</span>, <span class="string">'LineWidth'</span>,2);
+
+<span class="comment">% Plot the zenith and the horizon</span>
+mplot(axes, zenith(1), zenith(2), <span class="string">'s'</span>, <span class="string">'LineWidth'</span>,1, <span class="string">'MarkerEdgeColor'</span>,<span class="string">'k'</span>, <span class="string">'MarkerFaceColor'</span>, <span class="string">'c'</span>, <span class="string">'MarkerSize'</span>,6);
+mhline(axes, horizon, <span class="string">'color'</span>, <span class="string">'c'</span>, <span class="string">'LineWidth'</span>,2);
+
+<span class="comment">% Display all the gt lines</span>
+<span class="keyword">for</span> i=1:size(imgData.lines,1)
+    mhline(axes, cross([imgData.lines(i,1:2) 1]', [imgData.lines(i,3:4) 1]'), <span class="string">'LineStyle'</span>, <span class="string">'--'</span>, <span class="string">'Color'</span>, color(imgData.vp_association(i)));
+<span class="keyword">end</span>
+
+<span class="comment">% Set the legend, title and axis</span>
+legend(axes(1), {<span class="string">'Polys'</span>, <span class="string">'IMU zenith'</span>, <span class="string">'IMU horizon'</span>});
+
+t = title(axes(1), <span class="string">'Original image'</span>);
+set(t, <span class="string">'FontSize'</span>, 18);
+t = title(axes(2), sprintf(<span class="string">'VP1: double wedges intersection (uncertainty=%d pixels)'</span>, maxNoise));
+set(t, <span class="string">'FontSize'</span>, 18);
+t = title(axes(3), <span class="string">'Zenith: double wedges intersection'</span>);
+set(t, <span class="string">'FontSize'</span>, 18);
+t = title(axes(4), <span class="string">'VP2: polygons with tolerance'</span>);
+set(t, <span class="string">'FontSize'</span>, 18);
+
+<span class="keyword">for</span> i=1:4
+    axis(axes(i), <span class="string">'ij'</span>);
+<span class="keyword">end</span>
+axis(axes(1), [1 width 1 height]);
+
+mhold(axes, <span class="string">'off'</span>);
+</pre><img vspace="5" hspace="5" src="demo_polygons_01.png" alt=""> <h2>Plot in the Gaussian sphere<a name="5"></a></h2><pre class="codeinput">figure(<span class="string">'position'</span>, [0, 0, 800, 400]);
+xlim([-1 1]);ylim([-1 1]);zlim([-1 1]);
+set(gca,<span class="string">'drawmode'</span>,<span class="string">'fast'</span>);
+hold <span class="string">on</span>
+
+<span class="comment">% Draw the unit sphere</span>
+drawSphere(<span class="string">'k'</span>);
+
+<span class="comment">% Draw the lines</span>
+<span class="keyword">for</span> i=1:size(imgData.lines,1)
+    <span class="keyword">if</span> imgData.vp_association(i) == -1
+        <span class="keyword">continue</span>
+    <span class="keyword">end</span>
+    plotCircle3D([0 0 0], (imgData.K' * imgData.linesEq(i,:)')', 1, color(imgData.vp_association(i)));
+<span class="keyword">end</span>
+
+<span class="comment">% Draw the horizon and the zenith</span>
+phorizon = plotCircle3D([0 0 0], (imgData.K' * horizon)', 1, <span class="string">'c'</span>);
+gszenith = imgData.Kinv * zenith;
+gszenith = gszenith/norm(gszenith);
+pzenith = plot3(gszenith(1), gszenith(2), gszenith(3), <span class="string">'xc'</span>, <span class="string">'LineWidth'</span>,3);
+
+<span class="comment">% Draw the intersections of the double wedges</span>
+<span class="keyword">for</span> i=1:3
+    mergedPoly = mergedPolys(i);
+    gspoly = imgData.Kinv * mergedPoly{1}';
+    gspoly = gspoly ./(ones(3,1)*sqrt(sum(gspoly.*gspoly, 1)));
+    pPoly = plot3(gspoly(1,[1:end 1]), gspoly(2,[1:end 1]), gspoly(3,[1:end 1]), <span class="string">'y'</span>, <span class="string">'LineWidth'</span>,2);
+<span class="keyword">end</span>
+hold <span class="string">off</span>
+
+<span class="comment">% Set the title and the legend</span>
+t = title(axes(4), <span class="string">'Gaussian sphere representation'</span>);
+set(t, <span class="string">'FontSize'</span>, 18);
+legend(gca, [pzenith, phorizon, pPoly], <span class="string">'Zenith (IMU)'</span>, <span class="string">'Horizon (IMU)'</span>, <span class="string">'Double wedge intersection'</span>);
+</pre><img vspace="5" hspace="5" src="demo_polygons_03.png" alt=""> <p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2012b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Demo computing and displaying the uncertainty regions
+
+%% Loading 
+% Take account of all folders and subfolders of code
+init;
+
+% Load the image and the data associated to the files img_1344.*
+d=DatasetLoaderToulouse();
+imgData = d.getImageDataAtImageName('img_1344');
+
+% Load the polygons of the uncertainty regions
+polys = imgData.polys;
+% Merge the polygons
+mergedPolys = {[],[],[]};
+for i=1:3
+    mergedPolys{i} = mergePolygons(polys{i});
+end
+
+%%
+%
+% The variable |mergedPolys| is an cell with the three polygons of the uncertainty regions associated to the three
+% vanishing points.
+% However, theses polygons may be cut by the line at infinity reprented in homoneous coordinate as |[0 ; 0 ; 1]|.
+% On a 2D projection on the image plane, these polygons would lie on the top and the bottom of the image and would join at infinity.
+% It can be convenient to have the polygons cut by the line at infinity, ie a set of polygons, for example for 2D projection on the image plane.
+% The variable |polys| provide three sets of polygons (sepatated by the ilne at infinity).
+% Each set of polygons can be merged to get the polygons from |mergedPolys|.
+%
+
+%% Compute the uncertainty regions
+% Compute the intersections of the double wedges generated from the three classes of segments.
+% We use an uncertainty of 4 pixels.
+polyEstimator = PolyEstimator();
+[polys, mergedPolys, maxNoise] = polyEstimator.compute_polys(imgData, 4);
+
+color = ['r', 'g', 'b'];
+width = size(imgData.img, 2);        
+height = size(imgData.img, 1);
+
+% Compute the zenith and the horizon from the IMU data
+zenith  = imgData.K * imgData.R_imu * [0 ; 0 ; -1];
+zenith  = zenith / zenith(3);
+horizon = imgData.Kinv' * imgData.R_imu * [0 ; 0 ; -1];
+
+%% Plots in the image space 
+
+% Store the axes of the 4 subplots in order to simulateneouly draw in the 4 subplots
+figure('position', [0, 0, 900, 600]);
+axes = [];
+for i=1:4
+    axes(i) = subplot(2, 2, i);
+end
+
+% "Hold on" on the 4 subplots
+mhold(axes, 'on');
+% Display the image in the 4 subplots
+mimagesc(axes, imgData.img);
+
+% Draw the polygons
+polygonsLines = [];
+for i=1:3
+    if length(polys{i}) < 1
+        continue;
+    end
+    % Compute the best axis
+    polyAxis = bestPolygonsAxis([Inf -Inf Inf -Inf], polys{i});
+    dx = polyAxis(2) - polyAxis(1);
+    dy = polyAxis(4) - polyAxis(3);
+    polyAxis(1) = polyAxis(1) - dx/5;
+    polyAxis(2) = polyAxis(2) + dx/5;
+    polyAxis(3) = polyAxis(3) - dy/5;
+    polyAxis(4) = polyAxis(4) + dy/5;
+    axis(axes(i+1), polyAxis);
+    % Concatenate the line segments of the polygons in the same polygonsLines matrix
+    for iPoly=1:size(polys{i},2)
+        poly = infinitePolygonAxisFit(polys{i}{iPoly}, polyAxis);
+        poly = poly([1:end,1],:); % Repeat last vertex
+        polygonsLines = [polygonsLines poly(:,1:2)' [NaN ; NaN]];
+    end
+end
+mline(axes, 'XData', polygonsLines(1,:), 'YData',polygonsLines(2,:), 'color', 'y', 'LineWidth',2);
+
+% Plot the zenith and the horizon
+mplot(axes, zenith(1), zenith(2), 's', 'LineWidth',1, 'MarkerEdgeColor','k', 'MarkerFaceColor', 'c', 'MarkerSize',6);
+mhline(axes, horizon, 'color', 'c', 'LineWidth',2);
+
+% Display all the gt lines
+for i=1:size(imgData.lines,1)
+    mhline(axes, cross([imgData.lines(i,1:2) 1]', [imgData.lines(i,3:4) 1]'), 'LineStyle', 'REPLACE_WITH_DASH_DASH', 'Color', color(imgData.vp_association(i)));
+end
+
+% Set the legend, title and axis
+legend(axes(1), {'Polys', 'IMU zenith', 'IMU horizon'});
+
+t = title(axes(1), 'Original image');
+set(t, 'FontSize', 18);
+t = title(axes(2), sprintf('VP1: double wedges intersection (uncertainty=%d pixels)', maxNoise));
+set(t, 'FontSize', 18);
+t = title(axes(3), 'Zenith: double wedges intersection');
+set(t, 'FontSize', 18);
+t = title(axes(4), 'VP2: polygons with tolerance');
+set(t, 'FontSize', 18);
+
+for i=1:4
+    axis(axes(i), 'ij');
+end
+axis(axes(1), [1 width 1 height]);
+
+mhold(axes, 'off');
+
+
+%% Plot in the Gaussian sphere
+
+figure('position', [0, 0, 800, 400]);
+xlim([-1 1]);ylim([-1 1]);zlim([-1 1]);
+set(gca,'drawmode','fast');
+hold on
+
+% Draw the unit sphere
+drawSphere('k');
+
+% Draw the lines
+for i=1:size(imgData.lines,1)
+    if imgData.vp_association(i) == -1
+        continue
+    end
+    plotCircle3D([0 0 0], (imgData.K' * imgData.linesEq(i,:)')', 1, color(imgData.vp_association(i)));
+end
+
+% Draw the horizon and the zenith
+phorizon = plotCircle3D([0 0 0], (imgData.K' * horizon)', 1, 'c');
+gszenith = imgData.Kinv * zenith;
+gszenith = gszenith/norm(gszenith);
+pzenith = plot3(gszenith(1), gszenith(2), gszenith(3), 'xc', 'LineWidth',3);
+
+% Draw the intersections of the double wedges
+for i=1:3
+    mergedPoly = mergedPolys(i);
+    gspoly = imgData.Kinv * mergedPoly{1}';
+    gspoly = gspoly ./(ones(3,1)*sqrt(sum(gspoly.*gspoly, 1)));
+    pPoly = plot3(gspoly(1,[1:end 1]), gspoly(2,[1:end 1]), gspoly(3,[1:end 1]), 'y', 'LineWidth',2);
+end
+hold off
+
+% Set the title and the legend
+t = title(axes(4), 'Gaussian sphere representation');
+set(t, 'FontSize', 18);
+legend(gca, [pzenith, phorizon, pPoly], 'Zenith (IMU)', 'Horizon (IMU)', 'Double wedge intersection');
+##### SOURCE END #####
+--></body></html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+   <meta name="title" content="The Toulouse Vanishing Point Dataset - Vincent Angladon, Simone Gasparini, Vincent Charvillat ">
+  <meta name="description" content="A Vanishing Point Dataset of Manhattan scene with annotated ground truth from IMU sensors">
+  <meta name="keywords" content="Vanishing points, RGB images, IMU data, Manhattan scenes, Ground truth, computer vision">
+  <meta name="author" content="Vincent Angladon, Simone Gasparini, Vincent Charvillat">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IRIT, Toulouse INP">
+  <meta property="og:title" content="The Toulouse Vanishing Point Dataset">
+  <meta property="og:description" content="A Vanishing Point Dataset of Manhattan scene with annotated ground truth from IMU sensors">
+  <meta property="og:url" content="https://simogasp.github.io/tvpd/">
+  <meta property="og:image" content="https://simogasp.github.io/tvpd/static/images/photooutdoor1.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Toulouse Vanishing Point Dataset - Research Preview">
+  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Vincent Angladon">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Vanishing points">
+  <meta property="article:tag" content="RGB images">
+  <meta property="article:tag" content="IMU data">
+  <meta property="article:tag" content="Dataset">
+  <meta property="article:tag" content="Manhattan scenes">
+  <meta property="article:tag" content="Ground truth">
+
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="The Toulouse Vanishing Point Dataset">
+  <meta name="citation_author" content="Angladon, Vincent">
+  <meta name="citation_author" content="Gasparini, Simone">
+  <meta name="citation_author" content="Charvillat, Vincent">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="Proceedings of the 6th ACM Multimedia Systems Conference (MMSys '15)">
+  <meta name="citation_pdf_url" content="https://hal.science/hal-01130447v1/document">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+
+
+  <title>The Toulouse Vanishing Point Dataset - AUTHOR_NAMES | Academic Research</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "The Toulouse Vanishing Point Dataset",
+    "description": "A Vanishing Point Dataset of Manhattan scene with annotated ground truth from IMU sensors",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Vincent Angladon",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "IRIT, Toulouse INP"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Simone Gasparini",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "IRIT, Toulouse INP"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Vincent Charvillat",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "IRIT, Toulouse INP"
+        }
+      }
+    ],
+    "datePublished": "2024-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Proceedings of the 6th ACM Multimedia Systems Conference (MMSys '15)"
+    },
+    "url": "https://simogasp.github.io/tvpd/",
+    "image": "https://simogasp.github.io/tvpd/static/images/photooudoor1.png",
+    "keywords": ["Vanishing points", "RGB images", "IMU data", "Dataset", "Manhattan scenes", "Ground truth"],
+    "abstract": "We present the Toulouse Vanishing Point Dataset, a public photographs database of Manhattan scenes taken with an iPad Air 1. The purpose of this dataset is the evaluation of vanishing points estimation algorithms. Its originality is the addition of Inertial Measurement Unit (IMU) data synchronized with the camera under the form of rotation matrices. Moreover, contrary to existing works which provide vanishing points of reference in the form of single points, we computed uncertainty regions.",
+    "citation": "@inproceedings{angladon2015,
+  TITLE = {{The toulouse Vanishing Point Dataset}},
+  AUTHOR = {Angladon, Vincent and Gasparini, Simone and Charvillat, Vincent},
+  BOOKTITLE = {{Proceedings of the 6th ACM Multimedia Systems Conference (MMSys '15)}},
+  ADDRESS = {Portland, OR, United States},
+  YEAR = {2015},
+  MONTH = Mar,
+  DOI = {10.1145/2713168.2713196}
+}",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://simogasp.github.io/tvpd/"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Computer vision"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "IRIT, Toulouse INP",
+    "url": "https://www.irit.fr",
+    "logo": "https://www.irit.fr/favicon.ico",
+    "sameAs": [
+      "https://x.com/IRIToulouse",
+      "https://github.com/simogasp"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <h1 class="title is-1 publication-title">The Toulouse Vanishing Point Dataset</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://www.idref.fr/221388346" target="_blank">Vincent Angladon</a>,</span>
+                <span class="author-block">
+                  <a href="https://www.irit.fr/~Simone.Gasparini/" target="_blank">Simone Gasparini</a>,</span>
+                  <span class="author-block">
+                    <a href="https://www.idref.fr/07812459X" target="_blank">Vincent Charvillat</a>
+                  </span>
+                  </div>
+
+                  <div class="is-size-5 publication-authors">
+                    <span class="author-block">IRIT, Toulouse INP<br>Proceedings of the 6th ACM Multimedia Systems Conference (MMSys '15)</span>
+                  </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                      <span class="link-block">
+                        <a href="https://hal.science/hal-01130447v1/document" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+
+                  <span class="link-block">
+                    <a href="https://doi.org/10.5281/zenodo.25063241" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-zenodo-square"></i>
+                    </span>
+                    <span>Dataset</span>
+                  </a>
+                </span>
+
+  
+                  <span class="link-block">
+                    <a href="https://github.com/simogasp/tvpd" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We present the Toulouse Vanishing Point Dataset, a public photographs database of Manhattan scenes taken with an iPad Air 1. The purpose of this dataset is the evaluation of vanishing points estimation algorithms. Its originality is the addition of Inertial Measurement Unit (IMU) data synchronized with the camera under the form of rotation matrices. Moreover, contrary to existing works which provide vanishing points of reference in the form of single points, we computed uncertainty regions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- Image carousel -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+       <div class="item">
+        <img src="static/images/photoindoor1.png" alt="Example of indoor photo with annotated vanishing points" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Example of indoor photo with annotated vanishing points.
+        </h2>
+      </div>
+      <div class="item">
+        <!-- Your image here -->
+        <img src="static/images/photoindoor2.png" alt="Example of indoor photo with annotated vanishing points" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Example of indoor photo with annotated vanishing points.
+        </h2>
+      </div>
+      <div class="item">
+        <!-- Your image here -->
+        <img src="static/images/photooutdoor1.png" alt="Example of outdoor photo with annotated vanishing points" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Example of outdoor photo with annotated vanishing points.
+        </h2>
+     </div>
+     <div class="item">
+      <!-- Your image here -->
+      <img src="static/images/photooutdoor2.png" alt="Example of outdoor photo with annotated vanishing points" loading="lazy"/>
+      <h2 class="subtitle has-text-centered">
+        Example of outdoor photo with annotated vanishing points.
+      </h2>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- End image carousel -->
+
+<!-- Dataset Section -->
+<!-- Dataset Composition & Capture Specs -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Dataset Composition &amp; Capture Specs</h2>
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <strong>Image Count &amp; Scenes:</strong> Contains <strong>114</strong> total photographs split between <strong>40 indoor scenes</strong> (typically low clutter) and <strong>74 outdoor scenes</strong> (often featuring heavy occlusions such as trees and vehicles).
+            </li>
+            <li>
+              <strong>Camera Pose Variety:</strong> Captured across various times of day and device attitudes, with an absolute angle between the camera's principal axis and the horizon averaging <strong>6.7&deg;</strong> and reaching up to <strong>26&deg;</strong>.
+            </li>
+            <li>
+              <strong>Hardware &amp; Resolution:</strong> Recorded on an iPad Air 1 (iOS 8) in landscape mode at <strong>1920&times;1080</strong> resolution.
+            </li>
+            <li>
+              <strong>Capture Presets:</strong> Configured with automatic white balance, auto-exposure, and <strong>fixed focus</strong> (auto-focus was disabled to avoid variable shutter lag).
+            </li>
+            <li>
+              <strong>Camera Calibration:</strong> Intrinsics were calibrated offline using Bouguet&rsquo;s <a href="https://robots.stanford.edu/cs223b04/JeanYvesCalib/" target="_blank">Camera Calibration Toolbox for MATLAB</a>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ground Truth Annotations -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Ground Truth Annotations</h2>
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <strong>Manually Annotated Line Segments:</strong> Users manually drew line segments and assigned each to one of the three mutually orthogonal Manhattan directions, yielding an average of <strong>16.7 segments per image</strong>.
+            </li>
+            <li>
+              <strong>Polygonal Uncertainty Regions (Instead of Single Points):</strong> Rather than fitting single ground-truth vanishing points&mdash;which can introduce bias when enforcing orthogonality&mdash;the authors define ground truth as <strong>convex polygons</strong> in the projective plane:
+              <ul>
+                <li>Each segment endpoint is assigned a <strong>4-pixel circular uncertainty radius</strong>.</li>
+                <li>Connecting all possible endpoints within those circles forms a <strong>double wedge</strong> (an area bounded by two lines) where the true vanishing point must lie.</li>
+                <li>Intersecting the double wedges of all segments in a Manhattan cluster via half-plane Boolean operations produces the exact confidence polygon (handling both finite vanishing points and points at infinity).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inertial Measurement Unit (IMU) Data -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Inertial Measurement Unit (IMU) Data</h2>
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <strong>Attitude Representation:</strong> Provides device orientation at capture time via iOS <code>CMDeviceMotion</code> (sensor-fused accelerometer, gyroscope, and magnetometer data) as a <strong>world-to-camera change-of-basis rotation matrix</strong>. From this matrix and the camera calibration <em>K</em>, the zenith vanishing point and horizon line can be directly estimated.
+            </li>
+            <li>
+              <strong>Sampling &amp; Synchronization:</strong> IMU readings were sampled at <strong>30 Hz</strong>. Because preliminary tests showed a camera-to-IMU lag averaging <strong>16 ms</strong> (with a <strong>140 ms</strong> standard deviation), the stored rotation matrix is computed by averaging rotations over a time window covering that lag.
+            </li>
+            <li>
+              <strong>Sensor Error Profile:</strong> The IMU sensors were left uncalibrated relative to the ground plane and exhibit a worst-case bias of up to <strong>2&deg;</strong> in roll and pitch.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- File Organization & Licensing -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">File Organization &amp; Licensing</h2>
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <strong>Data Formats:</strong> Every image embeds its JSON-formatted rotation matrix inside the <strong>EXIF <code>UserComment</code></strong> tag. Companion files per image include a JSON text file (<code>imagename.txt</code>) for line segments and a MATLAB binary file (<code>imagename.mat</code>) bundling both segments and device attitude.
+            </li>
+            <li>
+              <strong>License:</strong> The dataset content is released under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">Creative Commons BY-NC-SA</a> license.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Source Dataset Section -->
+
+<!-- Source Code Section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Source Code</h2>
+
+        <div class="content has-text-justified">
+
+          <!-- Mobile Application -->
+          <h3 class="title is-4">Mobile application</h3>
+          <p>
+            We developed an iOS application to record the orientation of the camera at the moment a photo is taken.
+            This application is compatible with iPhone and iPad running on iOS 7.
+            The orientation is provided in the form of change of basis matrices from the world reference frame to the camera frame and is stored in the EXIF <code>UserComment</code> field.
+            This application is not present on the Apple App Store; however, we provide its source code released under the BSD license.
+          </p>
+
+          <hr>
+
+          <!-- Ground Truth Editor -->
+          <h3 class="title is-4">Ground truth editor</h3>
+          <p>
+            This web application enables to accurately draw line segments on an image and to store their endpoints in the JSON format and the Matlab <code>.mat</code> format.
+          </p>
+
+          <hr>
+
+          <!-- Dataset Ground Truth Loader -->
+          <h3 class="title is-4">Dataset ground truth loader and vanishing regions computation</h3>
+          <p>
+            We provide <strong>Matlab</strong> source code to easily <strong>load the ground truth</strong> data associated to the images and to <strong>compute the double wedges intersections</strong> on your own images.
+            This archive contains a subset of our source code.
+            <strong>Beware:</strong> the source code is not compatible with GNU Octave due to the use of classes.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Source Code Section -->
+
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Downloads</h2>
+    <div class="columns is-multiline">
+
+      <!-- Card 1: MATLAB Loader -->
+      <div class="column is-one-third">
+        <div class="box" style="height: 100%;">
+          <h3 class="title is-5">MATLAB Loader &amp; Tools</h3>
+          <p class="content is-small">
+            Load ground truth segments, camera intrinsics, IMU rotations, and compute double-wedge uncertainty regions.
+          </p>
+          <p>
+            <a href="https://github.com/simogasp/tvpd/releases/latest/download/tvpd_source.zip" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-download"></i></span>
+              <span>Download MATLAB Loader &amp; Tools</span>
+            </a>
+          </p>
+          <div class="buttons are-small">
+            <a href="tutorials/demo_load_dataset.html" class="button is-link is-light">Tutorial 1: Load &amp; Display the data</a>
+            <a href="tutorials/demo_polygons.html" class="button is-link is-light">Tutorial 2: Display uncertainty regions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: iOS App -->
+      <div class="column is-one-third">
+        <div class="box" style="height: 100%;">
+          <h3 class="title is-5">iOS Capture App</h3>
+          <p class="content is-small">
+            Records camera orientation at capture time and embeds world-to-camera rotation matrices in EXIF metadata (BSD license).
+          </p>
+          <p>
+            <a href="https://github.com/simogasp/tvpd/releases/latest/download/CaptureWithIMU.zip" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-download"></i></span>
+              <span>Download Capture app</span>
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: Web Editor -->
+      <div class="column is-one-third">
+        <div class="box" style="height: 100%;">
+          <h3 class="title is-5">Ground Truth Editor</h3>
+          <p class="content is-small">
+            Web application to accurately annotate line segments on images and export endpoints to JSON and MATLAB <code>.mat</code> formats.
+          </p>
+          <p>
+            <a href="https://github.com/simogasp/tvpd/releases/latest/download/gt-creator.zip" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-download"></i></span>
+              <span>Download Ground Truth Editor</span>
+            </a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{angladon2015,
+  TITLE = {{The toulouse Vanishing Point Dataset}},
+  AUTHOR = {Angladon, Vincent and Gasparini, Simone and Charvillat, Vincent},
+  BOOKTITLE = {{Proceedings of the 6th ACM Multimedia Systems Conference (MMSys '15)}},
+  ADDRESS = {Portland, OR, United States},
+  YEAR = {2015},
+  MONTH = Mar,
+  DOI = {10.1145/2713168.2713196}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
