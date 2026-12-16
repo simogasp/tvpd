@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)http://ubee.enseeiht.fr/tvpd/slides/src/#/id_section -->
+<html lang="en" data-text-mode="off"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+
+        <title>The Toulouse Vanishing Point Dataset (TVPD)</title>
+
+        <meta name="description" content="A framework for easily creating beautiful presentations using HTML">
+        <meta name="author" content="Vincent Angladon">
+
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+
+        <link rel="stylesheet" href="./src/css/reveal.css">
+        <link rel="stylesheet" href="./src/css/theme/serif.css" id="theme">
+        <link rel="stylesheet" href="./src/css/custom.css" id="theme">
+
+        <!-- FIXME offline -->
+        <script type="text/javascript" src="./src/external/jquery-1.11.2.min.js"></script>
+
+        <!-- Code syntax highlighting -->
+        <link rel="stylesheet" href="./src/lib/css/zenburn.css">
+
+        <!-- Printing and PDF exports -->
+        <script>
+            var link = document.createElement( 'link' );
+            link.rel = 'stylesheet';
+            link.type = 'text/css';
+            link.href = window.location.search.match( /print-pdf/gi ) ? './src/css/print/pdf.css' : './src/css/print/paper.css';
+            document.getElementsByTagName( 'head' )[0].appendChild( link );
+        </script><link rel="stylesheet" type="text/css" href="./src/css/print/paper.css">
+
+        <!--[if lt IE 9]>
+        <script src="lib/js/html5shiv.js"></script>
+        <![endif]-->
+    </head>
+
+    <body class="__text_mode_READY__" style="transition: -webkit-transform 0.8s;" data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
+
+        <div class="reveal slide" role="application" data-transition-speed="default" data-background-transition="fade">
+            <div class="slides" style="width: 960px; height: 700px; zoom: 1.12757;">
+
+                <!-- ------------------------ INTRODUCTION ------------------------ -->
+
+                <div class=".hidden" hidden="">{% set id_section = "Title" %}</div>
+                <section id="{{id_section}}" class="present" style="display: block;">
+                    <h2>The Toulouse Vanishing Point Dataset (TVPD)</h2>
+                    
+                    <div>Vincent Angladon<sup>1,2</sup>, Simone Gasparini<sup>1</sup>, Vincent Charvillat<sup>1</sup></div>
+                    <p style="bottom:-300px; position: relative;">
+                        <small><sup>1</sup> Université de Toulouse; INPT – IRIT <a href="http://www.irit.fr/" target="_blank">www.irit.fr</a></small><br>
+                        <small><sup>2</sup> Telequid <a href="http://www.telequid.com/" target="_blank">www.telequid.com</a></small>
+                    </p>
+                    <!-- <div class="simone">Test comment, can be in a &lt;div&gt; or &lt;span&gt; or &lt;p&gt; ... with class="simone"</div> -->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "VP_use" %}</div>
+                <section id="{{id_section}}" hidden="" aria-hidden="true" class="future" style="display: block;">
+                    <div class="header">Image understanding and vanishing points</div> <!-- Why vanishing points matter? -->
+                    
+
+                    <!--<p class="fragment" data-fragment-index="1">Camera calibration (basic) and pose estimation</p>
+                    <p class="fragment" data-fragment-index="2">Image segmentation</p>
+                    <p class="fragment" data-fragment-index="3">Finding rectilinear structures</p>
+                    <p class="fragment" data-fragment-index="4">Spatial layout recovery</p>
+                    
+                    <div class="fragfig">
+                        <div class="fragment current-visible" data-fragment-index="2"><figure><img height="250" src="../img/hoiem_popup.jpg" /><figcaption>Recovering surface layout from an image <span class="cite">[Hoiem2007]</span></figcaption></figure></div>
+                        <div class="fragment current-visible" data-fragment-index="3"><figure><img height="250" src="../img/rectilinear.jpg" /><figcaption>Detection and Matching of Rectilinear Structures <span class="cite">[Micusik2008]</span></figcaption></figure></div>
+                        <div class="fragment current-visible" data-fragment-index="4"><figure><img height="250" src="../img/boxinthebox.jpg" /><figcaption>Joint 3D layout and object reasoning from single images <span class="cite">[Schwing2013]</span></figcaption></figure></div>
+                    </div>-->
+                    <ul>
+                        <li>Image segmentation</li>
+                        <li>Find rectilinear structures</li>
+                        <li>Spatial layout recovery</li>
+                    </ul>
+
+                    <figure><img height="350" src="./img/boxinthebox.jpg"><figcaption>Joint 3D layout and object reasoning from single images <span class="cite">[Schwing2013]</span></figcaption></figure>
+
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "camera_imu_intro" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: block;">
+                    <div class="header">Camera and Inertial Motion Unit (IMU)</div>
+                    <figure>
+                        <span style="position: relative; bottom: 150px; font-size: 0.8em">video/stabilized images ←</span>
+                        <img height="300" src="./img/cmos_camera.jpg">
+                        <img height="300" src="./img/imu_bmx055.jpg">
+                        <span style="position: relative; bottom: 150px; font-size: 0.8em">→ inertial data</span>
+                        <figcaption>A CMOS camera and an IMU sensor<sup>1</sup></figcaption>
+                    </figure>
+                    <small style="bottom:-30px; position: relative;">1: Bosch BMX055 IMU sensor, present in Project Tango</small>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+                
+
+                <div class=".hidden" hidden="">{% set id_section = "camera_imu_comparison" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Fusion IMU -- vision</div>
+                    <table>
+                        <tbody><tr>
+                            <th>IMU</th>
+                            <th>Vision
+                        </th></tr>
+                        <tr class="smallText">
+                            <td>
+                                <strong>Pros:</strong><br>
+                                <ul>
+                                    <li>Data processing is instantaneous</li>
+                                    <li>Motion does not affect the quality of the measures</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <strong>Pros:</strong><br>
+                                <ul>
+                                    <li>High accuracy</li>
+                                </ul>
+                            </td>
+                        </tr><tr>
+                        </tr><tr class="smallText">
+                            <td>
+                                <strong>Cons:</strong><br>
+                                <ul>
+                                    <li>Various noises</li>
+                                    <li>Important drift</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <strong>Cons:</strong><br>
+                                <ul>
+                                    <li>Requires good luminosity</li>
+                                    <li>Sensitive to motion (rolling shutter and motion blur)</li>
+                                    <li>Image processing is often slow</li>
+                                </ul>
+                            </td>
+                        </tr><tr>
+                    </tr></tbody></table>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "introducing_tvpd" %}</div>
+                <section id="new_dataset" data-background="../img/bck3.jpg" data-background-transition="fade" data-background-image="../img/bck3.jpg" hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">A new dataset</div>
+                    <div style=" background: rgba(255, 255, 255, .4); position: relative; top: 200px; font-weight: bold; font-size: 1.1em; padding: 20px">A new dataset of still images with vanishing points and IMU data: <br>the Toulouse Vanishing Point Dataset</div>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "outline_background" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Outline</div>
+                    <ol class="outline">
+                        <li class="gray">Introduction</li>
+                        <li>Background
+                            <ol>
+                                <li>Background on vanishing points</li>
+                                <li>Background on IMU</li>
+                            </ol>
+                        </li>
+                        <li class="gray">The dataset</li>
+                        <li class="gray">Dataset tools</li>
+                    </ol>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <!-- ------------------------ VP BACKGROUND ------------------------ -->
+
+                <div class=".hidden" hidden="">{% set id_section = "vp_def" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Vanishing Point definition</div>
+
+                    <!--
+                    <video data-autoplay width="960" height="540">          
+                        <source src="../img/vpdef.webm" type="video/webm">
+                    </video>-->
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/rails.jpg">
+                        <figcaption>A classical example of vanishing point.</figcaption>
+                    </figure>
+                    <!-- Image credits: SplitShare Pixabay, no attribution required CC license -->
+                    <!-- http://pixabay.com/en/rails-railway-train-railway-tracks-407242/ -->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "Manhattan_def" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Manhattan World definition</div>
+                    <div id="cf" class="stretch" style="height: 700px; width: 960px;">
+                      <img class="bottom" src="./img/int_lines_wider.png">
+                      <img class="top" src="./img/int3.png">
+                    </div>
+
+                    <!--<small>Image credit: Clean and Simply Mini Architectural, Blender swap, user Alverhothasi</small>-->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "vp_manhattan" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Vanishing point and Manhattan world</div>
+                    <figure>
+                        <img src="./img/vp_manhattan_axis.jpg">
+                        <figcaption>The three Manhattan directions behind the three vanishing points form an orthogonal basis and can be used to define the world axis.</figcaption>
+                    </figure>
+                    <p>In this case: VP + camera parameters → camera orientation</p>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "vp_detection" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Background on VPs detection</div>
+
+                    <p class="fragment" data-fragment-index="0">Compute features (gradients, edges, lines, line segments, ...)</p>
+                    <p class="fragment" data-fragment-index="1">Cluster the features (Hough, RANSAC, JLinkage, ...)</p>
+                    <p class="fragment" data-fragment-index="2">Compute the lines intersection for each cluster</p> <!-- (say VO?) -->
+                    <div class="fragfig">
+                        <div class="fragment current-visible" data-fragment-index="0"><figure><img height="350" src="./img/bgvp_segments.jpg"><figcaption>The extracted line segments</figcaption></figure></div>
+                        <div class="fragment current-visible" data-fragment-index="1"><figure><img height="350" src="./img/bgvp_cluster.jpg"><figcaption>The segments clustered</figcaption></figure></div>
+                        <div class="fragment current-visible" data-fragment-index="2"><figure><img height="350" src="./img/bgvp_vp.jpg"><figcaption>The estimated vanishing point in green on the first cluster of line segments</figcaption></figure></div>
+                    </div>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "vp_detection_manhattan" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">VP detection in a Manhattan world</div>
+                    Multiple strategies: 
+                    <ul>
+                        <li>[Tardif2009] seeks the three vps that best satisfy the orthogonality constraint two by two</li>
+                        <li>[Bazin2012] seeks the orthogonal frame which maximizes the number of clustered segments</li>
+                        <li>[Antunes2013] orthogonality is enforced in the 2nd layer of his Hierarchical Facility Location problem formulation</li>
+                    </ul>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <!-- ------------------------ IMU BACKGROUND ------------------------ -->
+
+                <div class=".hidden" hidden="">{% set id_section = "imu" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">IMU sensors</div>
+                        <img class="stretch" src="./img/imu.png" style="height: 432.403px; width: 960px;">
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "imu_vp" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">IMU -- Vanishing point relationship</div>
+                    <figure>
+                        <img height="400" src="./img/vp_manhattan_axis2.jpg">
+                        <figcaption>The gravity vector provided by the IMU is aligned on the Z axis of the Manhattan scene.</figcaption>
+                    </figure>
+
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "outline_dataset" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Outline</div>
+                    <ol class="outline">
+                        <li class="gray">Introduction</li>
+                        <li class="gray">Background</li>
+                        <li>The dataset
+                            <ol>
+                                <li>The other datasets</li>
+                                <li>Ground truth creation in the TVPD</li>
+                            </ol>
+                        </li>
+                        <li class="gray">Dataset tools</li>
+                    </ol>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <!-- ------------------------ DATASET ------------------------ -->
+                <!-- ............  Existing datasets -->
+
+                <div class=".hidden" hidden="">{% set id_section = "yud" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">The York Urban Database [Denis2008]</div>
+                    <ul>
+                        <li>102 images of outdoor and indoor scenes 640x480</li>
+                        <li>Ground truth line segments</li>
+                        <li>Ground truth VPs computed using <span class="cite">[Collins1990]</span></li>
+                        <li>Orthogonalization of the Manhattan directions</li>
+                    </ul>
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/yud.jpg">
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "yud_problem" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">The problem with the York Database</div>
+                    <figure>
+                        <img height="400" src="./img/york_pb_with_zoom.png">
+                        <figcaption>Vanishing point and horizon line before (green square) and after (green diamond and dashed line) the orthogonalization of the Manhattan directions</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "other_datasets" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Other vanishing point datasets</div>
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/pku_DSC03741.png" height="250">
+                        <img src="./img/eurasian_007.png" height="250">
+                        <figcaption>The PKU dataset <span class="cite">[Li2012]</span> and the Eurasian cities dataset <span class="cite">[Barinova2010]</span> with their ground truth line segments.</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "dataset_improvement" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">The Toulouse Vanishing Point Dataset</div>
+                    <ul>
+                        <li><strong>IMU data</strong> embedded in each photo</li>
+                        <li>High resolution photos (1920x1080)</li>
+                        <li>114 photos (40 indoor and 74 outdoor)</li>
+                        <li><strong>Uncertainty regions</strong> for the vanishing points</li>
+                    </ul>
+                    <figure>
+                        <img height="350" src="./img/intersection.jpg">
+                        <figcaption>When the lines are not perfect, which intersection is the best?</figcaption>
+                    </figure>
+                    <!-- You can always improve existing work -->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <!-- ............  Our uncertainty model (GT creation) -->
+                <div class=".hidden" hidden="">{% set id_section = "uncertainty_modelling" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Uncertainty modelling</div>
+                    <figure>
+                        <img src="./img/dw_context_one.jpg">
+                        <img src="./img/circles_uncertainty_sectors.png">
+                        <figcaption>Line segment uncertainty modelling with circular regions on the endpoints. 
+The area in grey is called double wedge <span class="cite">[Shufelt1999]</span>, it is where the VP <strong>v</strong> should lie</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "dw_intersection" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Double wedges intersection</div>
+                    <figure>
+                        <img src="./img/dw_context_inters.jpg">
+                        <img src="./img/sectors2.png">
+                        <figcaption>Intersection of the double wedges.</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "dw_properties" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Properties of double wedges</div>
+                    <figure>
+                        <img height="220" src="./img/dw_thinner.png">
+                        <img height="220" src="./img/dw_wider.png">
+                        <figcaption>Long line segments narrow down the uncertainty region, short one have no influence.</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "result" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">The computed uncertainty regions</div>
+                    
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/img_1775_gt.png">
+                        <figcaption>The computed uncertainty regions and the horizon line computed from the inertial data.</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "yud_comparison" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Comparison on the York Urban Database</div>
+                    
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/york_comparison.png">
+                        <figcaption>Comparison on a photo from the YUD. Our uncertainty regions are in black.</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "outline_dataset_extension" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Outline</div>
+                    <ol class="outline">
+                        <li class="gray">Introduction</li>
+                        <li class="gray">Background</li>
+                        <li class="gray">The dataset</li>
+                        <li>Dataset tools
+                            <ol>
+                                <li>Photo capture</li>
+                                <li>Line segment creation</li>
+                                <li>Computation of the uncertainty regions</li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <!-- ............  Data collection -->
+                <div class=".hidden" hidden="">{% set id_section = "photo_capture" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Photo capture</div>
+                    <figure class="stretch" style="float: left; position: relative; height: 700px; width: 960px;">
+                        <img style="float:left;position: relative;" src="./img/ipad-air.png">
+                        
+                        <figcaption style="clear: both; text-align: left; float:left">The iOS capture application</figcaption>
+                    </figure>
+                    <div style="float:right">
+                        <p style="position: relative; bottom: 300px; font-size: 0.6em">→ Photo with embedded synchronized inertial data<br>stored in the EXIF UserComment field.</p>
+                        <p style="position: relative; bottom: 260px; font-size: 0.6em;">Requires the synchronization of the inertial data <br>with the camera frames.</p>
+                    </div>
+
+                    <!-- Les slides suivants doivent répondre à "highlight how the dataset can be used in the MMSYS community"-->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "gt_creation" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: none;">
+                    <div class="header">Line segments creation</div>
+                    
+                    <figure class="stretch" style="height: 700px; width: 960px;">
+                        <img src="./img/linesegments_editor.jpg">
+                        <figcaption>The web application used to annotate the images with line segments</figcaption>
+                    </figure>
+                    <!---
+                    <div class="wrap_zoom">
+                        <iframe class="stretch unzoom" src="http://127.0.0.1:8000"></iframe>
+                    </div>
+                    -->
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "compute_uncertainty" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: block;">
+                    <div class="header">Computation of the uncertainty regions</div>
+                    <figure class="stretch" style="height: 639px; width: 960px;">
+                        <img src="./img/img_1908_gt.png">
+                        <figcaption>The uncertainty regions computed</figcaption>
+                    </figure>
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+
+                <!-- ------------------------ END ------------------------ -->
+                <div class=".hidden" hidden="">{% set id_section = "conclusion" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: block;">
+                    <div class="header">Conclusion</div>
+                    <ul>
+                        
+                        <li>A dataset under CC license</li>
+                        <li>... with inertial data</li>
+                        <li>... and uncertainty regions</li>
+                        <li>Open source software</li>
+                        <li>IMUs can ease the detection of VP</li>
+                        <li>IMUs are game changer</li>
+                    </ul>
+
+                    <div style="position: relative; top: 200px">Dataset webpage: <a href="https://simogasp.github.io/tvpd/" target="_blank">https://simogasp.github.io/tvpd/</a></div>
+
+                    <aside class="notes">
+                        {{notes.get(id_section)}}
+                    </aside>
+                </section>
+
+                <div class=".hidden" hidden="">{% set id_section = "references" %}</div>
+                <section hidden="" aria-hidden="true" class="future" style="display: block;">
+                    <div class="header">References</div>
+                    
+                    <iframe class="stretch" src="./pres.html" style="height: 592px; width: 960px;" data-ruffle-polyfilled=""></iframe>
+                </section>
+
+                <!-- ------------------------ BACKUP SLIDES ------------------------ -->
+
+            </div>
+
+        <div class="backgrounds"><div class="slide-background present" data-loaded="true" style="display: block;"></div><div class="slide-background future" data-loaded="true" style="display: block;"></div><div class="slide-background future" data-loaded="true" style="display: block;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" data-background-hash="../img/bck3.jpgnullnullnullnullnullnullnullfade" data-background-transition="fade" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" style="display: none;"></div><div class="slide-background future" data-loaded="true" style="display: block;"></div><div class="slide-background future" data-loaded="true" style="display: block;"></div><div class="slide-background future" data-loaded="true" style="display: block;"></div></div><div class="progress" style="display: block;"><span style="width: 0px;"></span></div><aside class="controls" style="display: none;"><div class="navigate-left"></div><div class="navigate-right enabled"></div><div class="navigate-up"></div><div class="navigate-down"></div></aside><div class="slide-number">0</div><div class="pause-overlay"></div><div id="aria-status-div" aria-live="polite" aria-atomic="true" style="position: absolute; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px);">
+                    The Toulouse Vanishing Point Dataset (TVPD)
+                    
+                    Vincent Angladon1,2, Simone Gasparini1, Vincent Charvillat1
+                    
+                        1 Université de Toulouse; INPT – IRIT www.irit.fr
+                        2 Telequid www.telequid.com
+                    
+                    
+                    
+                        {{notes.get(id_section)}}
+                    
+                </div></div>
+
+        <script src="./src/lib/js/head.min.js"></script>
+        <script src="./src/js/reveal.js"></script>
+
+        <script>
+
+            // Full list of configuration options available at:
+            // https://github.com/hakimel/reveal.js#configuration
+            Reveal.initialize({
+                controls: false,
+                progress: true,
+                history: true,
+                slideNumber: true,
+                center: false,
+
+                transition: 'slide', // none/fade/slide/convex/concave/zoom
+
+                // Optional reveal.js plugins
+                dependencies: [
+                    { src: 'lib/js/classList.js', condition: function() { return !document.body.classList; } },
+                    { src: 'plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                    { src: 'plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                    { src: 'plugin/highlight/highlight.js', async: true, condition: function() { return !!document.querySelector( 'pre code' ); }, callback: function() { hljs.initHighlightingOnLoad(); } },
+                    { src: 'src/plugin/zoom-js/zoom.js', async: true },
+                    { src: 'src/plugin/notes/notes.js', async: true }
+                ]
+            });
+
+            var slide4Interval = null;
+            var slide6Interval = null;
+            Reveal.addEventListener( 'slidechanged', function( event ) {
+                        // CHECK SLIDE NUMBER
+                        // Manhattan slide
+                        if (Reveal.getIndices().h == 7) {   
+                            var image = 0;
+                            slide6Interval = window.setInterval(function revealManhattan() {
+                                if (image == 0) {
+                                    $("#cf img.top").fadeTo("slow", 0);
+                                    image = 1;
+                                }
+                                else {
+                                    $("#cf img.top").fadeTo("slow", 100);
+                                    image = 0;
+                                }
+                            }, 2500);
+                        } else if (slide6Interval !== null) {
+                            clearInterval(slide6Interval);
+                            slide6Interval = null;
+                        }
+
+                        // if (Reveal.getIndices().h == 5) {
+                        //     var image = 0;
+                        //     slide4Interval = window.setInterval(function revealManhattan() {
+                        //         Reveal.getSlideBackground( 4, 0 ).style.backgroundImage = 'url(../img/bck' + image + '.jpg)';
+                        //         image = (image + 1) % 4;
+                        //     }, 2000);
+                        // } else if (slide4Interval !== null) {
+                        //     clearInterval(slide4Interval);
+                        //     slide4Interval = null;
+                        // }
+                    } );
+
+        </script><script type="text/javascript" src="./src/plugin/zoom-js/zoom.js"></script><script type="text/javascript" src="./src/plugin/notes/notes.js"></script>
+
+    
+
+</body></html>

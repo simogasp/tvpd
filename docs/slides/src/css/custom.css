@@ -1,0 +1,152 @@
+/* ------------ Override RevealJS default CSS ------------ */
+
+.reveal .slides > section, .reveal .slides > section > section
+{
+  padding: 0px 0px;
+}
+
+.reveal .slides {
+  counter-reset: figures;
+}
+
+img {
+	border: none !important;
+  box-shadow: none !important;
+}
+
+/* There is a bug somwhere which resets the counter at some moments */
+/*
+body {
+  counter-reset: slides;
+}
+
+section {
+  counter-increment: slides
+}
+
+figure {
+  counter-increment: figures;
+}
+
+figcaption:before {
+  content: 'Fig. ' counter(figures) ' - ';
+}
+
+.header:before {
+  content: 'Nb: ' counter(slides) ' / ' counter(figures) ' - ' !important;
+}
+*/
+
+figcaption {
+    font-size: 0.8em !important;
+}
+
+sup {
+  font-size: 0.6em !important;
+}
+
+ol { counter-reset: item }
+ol li { display: block }
+ol li:before { content: counters(item, ".") ". "; counter-increment: item }
+
+/* ------------ CUSTOM CSS ------------ */
+
+.cite {
+    font-size: 0.7em !important;
+}
+
+.outline > li {
+  padding: 20px;
+}
+
+.outline .gray {
+  color: #AAAAAA;
+}
+
+.header {
+  color: #383d3d;
+  font-family: "Palatino Linotype","Book Antiqua",Palatino,FreeSerif,serif;
+  font-weight: normal;
+  font-size: 1.3em !important; 
+  letter-spacing: normal;
+  line-height: 1.2;
+  margin: 0 0 20px; /* margin: .83em 0 */
+  text-shadow: none;
+  text-transform: none;
+  word-wrap: break-word;
+  background: #EEEEEE;
+  width: 2000px;
+  left: -500px;
+  top: -38px;
+  position: relative;
+}
+
+/*  Image cross fading. */
+#cf img {
+  position:absolute;
+  left: 0;
+  -webkit-transition: opacity 1s ease-in-out;
+  -moz-transition: opacity 1s ease-in-out;
+  -o-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
+}
+
+#cf img.top:hover {
+  opacity:0;
+}
+
+.fragimg img {
+  position:absolute;
+  left: 0;
+  -webkit-transition: opacity 1s ease-in-out;
+  -moz-transition: opacity 1s ease-in-out;
+  -o-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
+}
+
+.fragfig figure {
+  position:absolute !important;
+  left: 0 !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  width: 1000px;
+  -webkit-transition: opacity 1s ease-in-out;
+  -moz-transition: opacity 1s ease-in-out;
+  -o-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
+}
+
+.smallText {
+  font-size: 0.8em !important;
+}
+
+.simone {
+  color: red !important;
+  font-size: 0.7em !important;
+  font-weight: bold !important;
+}
+
+.wrap_zoom
+{
+/*    width: 320px;
+    height: 192px;*/
+    padding: 0;
+    overflow: hidden;
+}
+.unzoom {
+  width: 1300px;
+  height: 786px;
+  border: 0;
+
+  -ms-transform: scale(0.75);
+  -moz-transform: scale(0.75);
+  -o-transform: scale(0.75);
+  -webkit-transform: scale(0.75);
+  transform: scale(0.75);
+
+  -ms-transform-origin: 0 0;
+  -moz-transform-origin: 0 0;
+  -o-transform-origin: 0 0;
+  -webkit-transform-origin: 0 0;
+  transform-origin: 0 0;
+}
