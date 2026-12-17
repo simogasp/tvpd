@@ -17,7 +17,7 @@ The photos are stored in the image gallery.
 
 If you use this dataset or code in your research, please cite the following paper:
 
-```none
+```bibtex
 @inproceedings{angladon2015,
   TITLE = {{The toulouse vanishing points dataset}},
   AUTHOR = {Angladon, Vincent and Gasparini, Simone and Charvillat, Vincent},

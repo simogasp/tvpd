@@ -18,7 +18,7 @@ The repository is organized as follows:
 
 If you use this dataset in your research, please cite the following paper:
 
-```none
+```bibtex
 @inproceedings{angladon2015,
   TITLE = {{The toulouse vanishing points dataset}},
   AUTHOR = {Angladon, Vincent and Gasparini, Simone and Charvillat, Vincent},
